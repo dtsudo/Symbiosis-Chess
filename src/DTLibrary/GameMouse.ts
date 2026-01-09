@@ -1,7 +1,7 @@
 
 import { IMouse } from "./IMouse.js";
 
-let getMouse = function ({ canvas, canvasScalingFactor, browserDocument }: { canvas: HTMLCanvasElement, canvasScalingFactor: number, browserDocument: Document }): IMouse {
+let getMouse = function ({ canvas, canvasScalingFactor, browserDocument }: { canvas: HTMLCanvasElement, canvasScalingFactor: number, browserDocument: Document }): IMouse & { processedInputs: () => void } {
 	let mouseXPosition = -50;
 	let mouseYPosition = -50;
 
@@ -44,16 +44,35 @@ let getMouse = function ({ canvas, canvasScalingFactor, browserDocument }: { can
 	let isLeftMouseButtonPressed = false;
 	let isRightMouseButtonPressed = false;
 
-	let checkMouseButtonHandler = function (e: MouseEvent) {
-		if ((e.buttons & 1) === 1)
-			isLeftMouseButtonPressed = true;
-		else
-			isLeftMouseButtonPressed = false;
+	let previousIsLeftMouseButtonPressed = false;
+	let previousIsRightMouseButtonPressed = false;
 
-		if ((e.buttons & 2) === 2)
+	let shouldProcessLeftMouseButtonPress = false;
+	let shouldProcessRightMouseButtonPress = false;
+
+	let checkMouseButtonHandler = function (e: MouseEvent) {
+		if ((e.buttons & 1) === 1) {
+			isLeftMouseButtonPressed = true;
+			if (!previousIsLeftMouseButtonPressed)
+				shouldProcessLeftMouseButtonPress = true;
+		} else {
+			isLeftMouseButtonPressed = false;
+		}
+
+		if ((e.buttons & 2) === 2) {
 			isRightMouseButtonPressed = true;
-		else
+			if (!previousIsRightMouseButtonPressed)
+				shouldProcessRightMouseButtonPress = true;
+		} else {
 			isRightMouseButtonPressed = false;
+		}
+	};
+
+	let processedInputs = function () {
+		previousIsLeftMouseButtonPressed = isLeftMouseButtonPressed || shouldProcessLeftMouseButtonPress;
+		previousIsRightMouseButtonPressed = isRightMouseButtonPressed || shouldProcessRightMouseButtonPress;
+		shouldProcessLeftMouseButtonPress = false;
+		shouldProcessRightMouseButtonPress = false;
 	};
 
 	let disableContextMenu: () => void;
@@ -62,15 +81,17 @@ let getMouse = function ({ canvas, canvasScalingFactor, browserDocument }: { can
 	};
 	disableContextMenu();
 
-	browserDocument.addEventListener("mousemove", function (e) { mouseMoveHandler(e); checkMouseButtonHandler(e); }, false);
-	browserDocument.addEventListener("mousedown", function (e) { checkMouseButtonHandler(e); }, false);
-	browserDocument.addEventListener("mouseup", function (e) { checkMouseButtonHandler(e); }, false);
+	browserDocument.addEventListener("pointermove", function (e) { mouseMoveHandler(e); checkMouseButtonHandler(e); }, false);
+	browserDocument.addEventListener("pointerdown", function (e) { mouseMoveHandler(e); checkMouseButtonHandler(e); }, false);
+	browserDocument.addEventListener("pointerup", function (e) { mouseMoveHandler(e); checkMouseButtonHandler(e); }, false);
+	browserDocument.addEventListener("pointercancel", function (e) { mouseMoveHandler(e); checkMouseButtonHandler(e); });
 
 	return {
-		isLeftMouseButtonPressed: function () { return isLeftMouseButtonPressed; },
-		isRightMouseButtonPressed: function () { return isRightMouseButtonPressed; },
+		isLeftMouseButtonPressed: function () { return isLeftMouseButtonPressed || shouldProcessLeftMouseButtonPress; },
+		isRightMouseButtonPressed: function () { return isRightMouseButtonPressed || shouldProcessRightMouseButtonPress; },
 		getX: function () { return Math.round(mouseXPosition); },
-		getY: function () { return Math.round(mouseYPosition); }
+		getY: function () { return Math.round(mouseYPosition); },
+		processedInputs: processedInputs
 	};
 };
 

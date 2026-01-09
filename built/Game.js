@@ -4,7 +4,7 @@ import { getFpsDisplayManager } from "./GameInitializer_FpsDisplay.js";
 let beginGame = function () {
     let isEmbeddedVersion = false;
     let canvasScalingFactor = 2;
-    let stockfishLocation = "Stockfish/stockfish.js";
+    let stockfishLocation = "Stockfish/stockfish-17.1-lite-single-03e3232.js";
     setTimeout(function () { beginGameHelper({ isEmbeddedVersion: isEmbeddedVersion, canvasScalingFactor: canvasScalingFactor, stockfishLocation: stockfishLocation }); }, 10 /* arbitrary */);
 };
 let beginGameHelper = function ({ isEmbeddedVersion, canvasScalingFactor, stockfishLocation }) {
@@ -58,9 +58,15 @@ let beginGameHelper = function ({ isEmbeddedVersion, canvasScalingFactor, stockf
         let elapsedMicros = Math.floor(elapsedMillis * 1000);
         if (elapsedMicros > 50 * 1000)
             elapsedMicros = 50 * 1000;
-        gameManager.computeAndRenderNextFrame({
-            elapsedMicrosThisFrame: elapsedMicros
-        });
+        try {
+            gameManager.computeAndRenderNextFrame({
+                elapsedMicrosThisFrame: elapsedMicros
+            });
+        }
+        catch (error) {
+            gameManager.renderError({ errorMessage: "" + error });
+            throw error;
+        }
         fpsDisplayManager.frameComputedAndRendered();
         if (showFps)
             fpsDisplayManager.displayFps();

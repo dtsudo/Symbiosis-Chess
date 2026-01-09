@@ -4,7 +4,7 @@ This is a chess game made for the [Free-Software Purism Game Jam](https://itch.i
 
 # How to execute the program
 
-The game is delivered as a static site. Host the `built` folder as a static site, and navigate to `SymbioticChess.html`.
+The game is delivered as a static site. Host the `built` folder as a static site, and navigate to `SymbiosisChess.html`.
 
 # Licensing
 

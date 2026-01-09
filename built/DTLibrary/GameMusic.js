@@ -9,11 +9,13 @@ let getMusicInfo = function (music) {
         case 0 /* GameMusic.ChiptuneLevel1 */:
             return {
                 filename: "JuhaniJunkala/Level1.ogg",
+                flacFilename: "JuhaniJunkala/Level1.flac",
                 volume: 0.07
             };
         case 1 /* GameMusic.ChiptuneLevel3 */:
             return {
                 filename: "JuhaniJunkala/Level3.ogg",
+                flacFilename: "JuhaniJunkala/Level3.flac",
                 volume: 0.07
             };
     }

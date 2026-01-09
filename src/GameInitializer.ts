@@ -6,7 +6,7 @@ import { IKeyboard } from "./DTLibrary/IKeyboard.js";
 import { IMouse } from "./DTLibrary/IMouse.js";
 import { IMusicOutput, IMusicProcessing } from "./DTLibrary/IMusicOutput.js";
 import { ISoundOutput, ISoundProcessing } from "./DTLibrary/ISoundOutput.js";
-import { getFirstFrame } from "./SymbioticChess/GameEntryFrame.js";
+import { getFirstFrame } from "./SymbiosisChess/GameEntryFrame.js";
 import { getKeyboard } from "./DTLibrary/GameKeyboard.js";
 import { getMouse } from "./DTLibrary/GameMouse.js";
 import { getEmptyKeyboard } from "./DTLibrary/EmptyKeyboard.js";
@@ -19,6 +19,8 @@ import { getDisplay } from "./DTLibrary/CanvasDisplay.js";
 import { getClearCanvasManager } from "./GameInitializer_ClearCanvas.js";
 import { initializeCanvasResizing } from "./GameInitializer_CanvasResizing.js";
 import { getAchievementsManager } from "./GameInitializer_AchievementsManager.js";
+import { GameFont } from "./DTLibrary/GameFont.js";
+import { black, white } from "./DTLibrary/DTColor.js";
 
 let getGameManager = function ({ canvas, canvasScalingFactor, buildType, isDesktop, debugMode, browserWindow, browserDocument, stockfishLocation }: { canvas: HTMLCanvasElement, canvasScalingFactor: number, buildType: BuildType, isDesktop: boolean, debugMode: boolean, browserWindow: Window, browserDocument: Document, stockfishLocation: string }) {
 
@@ -56,7 +58,7 @@ let getGameManager = function ({ canvas, canvasScalingFactor, buildType, isDeskt
 		browserWindow: browserWindow,
 		browserDocument: browserDocument
 	});
-	let gameMouse: IMouse = getMouse({ canvas: canvas, canvasScalingFactor: canvasScalingFactor, browserDocument: browserDocument });
+	let gameMouse: IMouse & { processedInputs: () => void } = getMouse({ canvas: canvas, canvasScalingFactor: canvasScalingFactor, browserDocument: browserDocument });
 
 	let display: IDisplay = getDisplay({
 		getCurrentCanvasWidth: function () { return canvasResizing.getCurrentCanvasWidth(); },
@@ -66,8 +68,8 @@ let getGameManager = function ({ canvas, canvasScalingFactor, buildType, isDeskt
 		canvas: canvas,
 		browserDocument: browserDocument
 	});
-	let soundOutput: ISoundOutput & ISoundProcessing = getSoundOutput();
-	let musicOutput: IMusicOutput & IMusicProcessing = getMusicOutput();
+	let soundOutput: ISoundOutput & ISoundProcessing = getSoundOutput({ browserWindow });
+	let musicOutput: IMusicOutput & IMusicProcessing = getMusicOutput({ browserWindow });
 
 	let previousGameKeyboard: IKeyboard = getEmptyKeyboard();
 	let previousGameMouse: IMouse = getEmptyMouse();
@@ -87,6 +89,7 @@ let getGameManager = function ({ canvas, canvasScalingFactor, buildType, isDeskt
 	let computeAndRenderNextFrame = function ({ elapsedMicrosThisFrame }: { elapsedMicrosThisFrame: number }) {
 		let currentKeyboard = getKeyboardSnapshot(gameKeyboard);
 		let currentMouse = getMouseSnapshot(gameMouse);
+		gameMouse.processedInputs();
 
 		let getNextFrameFunc = gameFrame.getNextFrame;
 		gameFrame = getNextFrameFunc({
@@ -115,8 +118,30 @@ let getGameManager = function ({ canvas, canvasScalingFactor, buildType, isDeskt
 		previousGameMouse = currentMouse;
 	};
 
+	let renderError = function ({ errorMessage }: { errorMessage: string }): void {
+
+		canvasResizing.cancelCanvasResizing();
+
+		display.drawRectangle(
+			0,
+			0,
+			display.getCanvasWidth(),
+			display.getCanvasHeight(),
+			white,
+			true);
+
+		display.tryDrawText(
+			10,
+			display.getCanvasHeight() - 50,
+			errorMessage,
+			GameFont.Roboto,
+			20,
+			black);
+	};
+
 	return {
-		computeAndRenderNextFrame
+		computeAndRenderNextFrame,
+		renderError
 	};
 };
 

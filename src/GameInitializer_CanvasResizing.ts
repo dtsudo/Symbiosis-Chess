@@ -1,5 +1,5 @@
 
-import { MINIMUM_WINDOW_SHORT_EDGE, MINIMUM_WINDOW_LONG_EDGE } from "./SymbioticChess/GlobalConstants.js";
+import { MINIMUM_WINDOW_SHORT_EDGE, MINIMUM_WINDOW_LONG_EDGE } from "./SymbiosisChess/GlobalConstants.js";
 
 let initializeCanvasResizing = function ({ debugMode, browserDocument, browserWindow, canvasScalingFactor, canvas }: { debugMode: boolean, browserDocument: Document, browserWindow: Window, canvasScalingFactor: number, canvas: HTMLCanvasElement }) {
 
@@ -102,12 +102,13 @@ let initializeCanvasResizing = function ({ debugMode, browserDocument, browserWi
 		bodyElement.style.backgroundColor = "#ebebeb";
 	};
 
-	setInterval(handleDisplayTypeChanges, 250);
+	let intervalId: number = setInterval(handleDisplayTypeChanges, 250);
 	handleDisplayTypeChanges();
 
 	return {
 		getCurrentCanvasWidth: function () { return currentCanvasWidthNormalized; },
-		getCurrentCanvasHeight: function () { return currentCanvasHeightNormalized; }
+		getCurrentCanvasHeight: function () { return currentCanvasHeightNormalized; },
+		cancelCanvasResizing: function () { clearInterval(intervalId); }
 	};
 };
 

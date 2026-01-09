@@ -1,4 +1,4 @@
-import { getFirstFrame } from "./SymbioticChess/GameEntryFrame.js";
+import { getFirstFrame } from "./SymbiosisChess/GameEntryFrame.js";
 import { getKeyboard } from "./DTLibrary/GameKeyboard.js";
 import { getMouse } from "./DTLibrary/GameMouse.js";
 import { getEmptyKeyboard } from "./DTLibrary/EmptyKeyboard.js";
@@ -11,6 +11,7 @@ import { getDisplay } from "./DTLibrary/CanvasDisplay.js";
 import { getClearCanvasManager } from "./GameInitializer_ClearCanvas.js";
 import { initializeCanvasResizing } from "./GameInitializer_CanvasResizing.js";
 import { getAchievementsManager } from "./GameInitializer_AchievementsManager.js";
+import { black, white } from "./DTLibrary/DTColor.js";
 let getGameManager = function ({ canvas, canvasScalingFactor, buildType, isDesktop, debugMode, browserWindow, browserDocument, stockfishLocation }) {
     let canvasResizing = initializeCanvasResizing({
         debugMode: debugMode,
@@ -54,8 +55,8 @@ let getGameManager = function ({ canvas, canvasScalingFactor, buildType, isDeskt
         canvas: canvas,
         browserDocument: browserDocument
     });
-    let soundOutput = getSoundOutput();
-    let musicOutput = getMusicOutput();
+    let soundOutput = getSoundOutput({ browserWindow });
+    let musicOutput = getMusicOutput({ browserWindow });
     let previousGameKeyboard = getEmptyKeyboard();
     let previousGameMouse = getEmptyMouse();
     clearCanvasManager.clearCanvas();
@@ -69,6 +70,7 @@ let getGameManager = function ({ canvas, canvasScalingFactor, buildType, isDeskt
     let computeAndRenderNextFrame = function ({ elapsedMicrosThisFrame }) {
         let currentKeyboard = getKeyboardSnapshot(gameKeyboard);
         let currentMouse = getMouseSnapshot(gameMouse);
+        gameMouse.processedInputs();
         let getNextFrameFunc = gameFrame.getNextFrame;
         gameFrame = getNextFrameFunc({
             elapsedMicrosThisFrame: elapsedMicrosThisFrame,
@@ -91,8 +93,14 @@ let getGameManager = function ({ canvas, canvasScalingFactor, buildType, isDeskt
         previousGameKeyboard = currentKeyboard;
         previousGameMouse = currentMouse;
     };
+    let renderError = function ({ errorMessage }) {
+        canvasResizing.cancelCanvasResizing();
+        display.drawRectangle(0, 0, display.getCanvasWidth(), display.getCanvasHeight(), white, true);
+        display.tryDrawText(10, display.getCanvasHeight() - 50, errorMessage, 1 /* GameFont.Roboto */, 20, black);
+    };
     return {
-        computeAndRenderNextFrame
+        computeAndRenderNextFrame,
+        renderError
     };
 };
 export { getGameManager };
