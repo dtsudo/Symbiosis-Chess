@@ -58,6 +58,7 @@ let getTooltipFrame = function ({ tooltipType, isStartOfGame, gameFrame, globalS
         y: 0,
         width: 300,
         height: 100,
+        roundedCornerRadius: 10,
         backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
@@ -87,8 +88,8 @@ let getTooltipFrame = function ({ tooltipType, isStartOfGame, gameFrame, globalS
             gameFrame.render(displayOutput);
         else
             displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), STANDARD_BACKGROUND_COLOR, true);
-        displayOutput.drawRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 300, displayOutput.getCanvasHeight() - 600, 600, 500, white, true);
-        displayOutput.drawRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 300, displayOutput.getCanvasHeight() - 600, 600, 500, black, false);
+        displayOutput.drawRoundedRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 300, displayOutput.getCanvasHeight() - 600, 600, 500, 10, white, true);
+        displayOutput.drawRoundedRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 300, displayOutput.getCanvasHeight() - 600, 600, 500, 10, black, false);
         displayOutput.drawText(Math.floor(displayOutput.getCanvasWidth() / 2) - titleXOffset, displayOutput.getCanvasHeight() - 125, title, 1 /* GameFont.Roboto */, 32, black);
         displayOutput.drawText(Math.floor(displayOutput.getCanvasWidth() / 2) - 200, displayOutput.getCanvasHeight() - 175, description, 1 /* GameFont.Roboto */, 20, black);
         okButton.render(displayOutput);

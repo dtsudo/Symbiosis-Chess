@@ -1,29 +1,21 @@
 
 const enum GameMusic {
-	ChiptuneLevel1,
-	ChiptuneLevel3
+	Scifi
 }
 
 let getMusic = function (): GameMusic[] {
 	return [
-		GameMusic.ChiptuneLevel1,
-		GameMusic.ChiptuneLevel3
+		GameMusic.Scifi
 	];
 };
 
-let getMusicInfo = function (music: GameMusic): { filename: string, flacFilename: string, volume: number } {
+let getMusicInfo = function (music: GameMusic): { filename: string, flacFilename: string | null, volume: number } {
 	switch (music) {
-		case GameMusic.ChiptuneLevel1:
+		case GameMusic.Scifi:
 			return {
-				filename: "JuhaniJunkala/Level1.ogg",
-				flacFilename: "JuhaniJunkala/Level1.flac",
-				volume: 0.07
-			};
-		case GameMusic.ChiptuneLevel3:
-			return {
-				filename: "JuhaniJunkala/Level3.ogg",
-				flacFilename: "JuhaniJunkala/Level3.flac",
-				volume: 0.07
+				filename: "Maou/sci-fi_theme.mp3",
+				flacFilename: null,
+				volume: 0.25
 			};
 	}
 };

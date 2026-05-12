@@ -27,6 +27,7 @@ type getButtonInput = {
 	y: number,
 	width: number,
 	height: number,
+	roundedCornerRadius: number | null,
 	backgroundColor: DTColor,
 	hoverColor: DTColor,
 	clickColor: DTColor,
@@ -43,7 +44,7 @@ const STANDARD_SECONDARY_BUTTON_BACKGROUND_COLOR: DTColor = { r: 200, g: 200, b:
 const STANDARD_HOVER_COLOR: DTColor = { r: 250, g: 249, b: 200, alpha: 255 };
 const STANDARD_CLICK_COLOR: DTColor = { r: 252, g: 251, b: 154, alpha: 255 };
 
-let getButton = function ({ x, y, width, height, backgroundColor, hoverColor, clickColor, text, textXOffset, textYOffset, font, fontSize, isDesktop }: getButtonInput): Button {
+let getButton = function ({ x, y, width, height, roundedCornerRadius, backgroundColor, hoverColor, clickColor, text, textXOffset, textYOffset, font, fontSize, isDesktop }: getButtonInput): Button {
 
 	let previousMouseInput: IMouse | null = null;
 	let isHover = false;
@@ -94,19 +95,21 @@ let getButton = function ({ x, y, width, height, backgroundColor, hoverColor, cl
 		if (isClicked)
 			color = clickColor;
 
-		displayOutput.drawRectangle(
+		displayOutput.drawRoundedRectangle(
 			x,
 			y,
 			width,
 			height,
+			roundedCornerRadius ?? 0,
 			color,
 			true);
 
-		displayOutput.drawRectangle(
+		displayOutput.drawRoundedRectangle(
 			x,
 			y,
 			width,
 			height,
+			roundedCornerRadius ?? 0,
 			black,
 			false);
 

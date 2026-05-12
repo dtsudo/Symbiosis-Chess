@@ -1,12 +1,13 @@
 
 import { black } from "../DTLibrary/DTColor.js";
 import { GameFont } from "../DTLibrary/GameFont.js";
-import { IDisplayOutput } from "../DTLibrary/IDisplay.js";
+import { IDisplayOutput, IDisplayProcessing } from "../DTLibrary/IDisplay.js";
 import { IFrame, getNextFrame } from "../DTLibrary/IFrame.js";
 import { STANDARD_BACKGROUND_COLOR } from "./GlobalConstants.js";
 import { GlobalState } from "./GlobalState.js";
 import { generateInitialSessionState } from "./SessionState.js";
 import { getTitleScreenFrame } from "./TitleScreenFrame.js";
+import { GameImage } from "../DTLibrary/GameImage.js";
 
 let getInitialLoadingScreenFrame = function ({ globalState }: { globalState: GlobalState }): IFrame {
 
@@ -22,6 +23,9 @@ let getInitialLoadingScreenFrame = function ({ globalState }: { globalState: Glo
 		if (!isDoneLoadingDisplayProcessing || !isDoneLoadingSounds || !isDoneLoadingMusic) 
 			return thisFrame;
 
+		// Prevents lag when the ChooseOpponentFrame is rendered for the first time
+		preloadImages({ displayProcessing });
+		
 		let soundVolume: number | null = globalState.saveAndLoadData.loadSoundVolume();
 		let musicVolume: number | null = globalState.saveAndLoadData.loadMusicVolume();
 
@@ -30,8 +34,29 @@ let getInitialLoadingScreenFrame = function ({ globalState }: { globalState: Glo
 
 		let sessionState = generateInitialSessionState();
 		globalState.saveAndLoadData.loadSessionState({ sessionState: sessionState });
-
+		
 		return getTitleScreenFrame({ globalState: globalState, sessionState: sessionState, soundOutput: soundOutput, musicOutput: musicOutput, displayProcessing: displayProcessing });
+	};
+	
+	let preloadImages = function ({ displayProcessing }: { displayProcessing: IDisplayProcessing }) {
+		
+		let imagesToPreload = [GameImage.Konqi, GameImage.Katie, GameImage.Stockfish, GameImage.Kiki, GameImage.Tux, GameImage.Wilber];
+		
+		let offscreenCanvas = displayProcessing.getOffscreenCanvasImage({ width: 50, height: 50 });
+		
+		for (let image of imagesToPreload) {
+			offscreenCanvas.drawImageRotatedClockwise(
+				image,
+				0,
+				0,
+				displayProcessing.getWidth(image),
+				displayProcessing.getHeight(image),
+				0,
+				0,
+				0,
+				10,
+				null);
+		}
 	};
 	
 	let render = function (displayOutput: IDisplayOutput) {

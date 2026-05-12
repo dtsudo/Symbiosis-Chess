@@ -252,7 +252,7 @@ let getChessboardUI = function ({ boardState, widthInPixels }) {
                 let pieceType = boardState.board[mapDisplayCoordinateToBoardCoordinate(i)][mapDisplayCoordinateToBoardCoordinate(j)].pieceType;
                 if (pieceType !== null) {
                     let gameImage = mapPieceTypeToGameImage(pieceType);
-                    displayOutput.drawImageRotatedClockwise(gameImage, 0, 0, 500, 500, i * widthOfChessSquare, j * widthOfChessSquare, 0, Math.floor(128 * widthOfChessSquare / 500));
+                    displayOutput.drawImageRotatedClockwise(gameImage, 0, 0, 500, 500, i * widthOfChessSquare, j * widthOfChessSquare, 0, Math.floor(128 * widthOfChessSquare / 500), null);
                 }
             }
         }
@@ -281,7 +281,7 @@ let getChessboardUI = function ({ boardState, widthInPixels }) {
                         pieceType = boardState.isPlayerWhite ? 1 /* PieceType.WhiteKnight */ : 7 /* PieceType.BlackKnight */;
                         break;
                 }
-                displayOutput.drawImageRotatedClockwise(mapPieceTypeToGameImage(pieceType), 0, 0, 500, 500, p.x, p.y, 0, Math.floor(128 * widthOfChessSquare / 500));
+                displayOutput.drawImageRotatedClockwise(mapPieceTypeToGameImage(pieceType), 0, 0, 500, 500, p.x, p.y, 0, Math.floor(128 * widthOfChessSquare / 500), null);
             }
         }
     };

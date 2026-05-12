@@ -10,6 +10,7 @@ let getYouWinFrame = function ({ underlyingFrame, globalState, sessionState, sou
         y: 0,
         width: 200,
         height: 100,
+        roundedCornerRadius: 10,
         backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
@@ -48,8 +49,8 @@ let getYouWinFrame = function ({ underlyingFrame, globalState, sessionState, sou
     let render = function (displayOutput) {
         underlyingFrame.render(displayOutput);
         displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), { r: 0, g: 0, b: 0, alpha: 110 }, true);
-        displayOutput.drawRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 300, displayOutput.getCanvasHeight() - 600, 600, 500, white, true);
-        displayOutput.drawRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 300, displayOutput.getCanvasHeight() - 600, 600, 500, black, false);
+        displayOutput.drawRoundedRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 300, displayOutput.getCanvasHeight() - 600, 600, 500, 10, white, true);
+        displayOutput.drawRoundedRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 300, displayOutput.getCanvasHeight() - 600, 600, 500, 10, black, false);
         displayOutput.drawText(Math.floor(displayOutput.getCanvasWidth() / 2) - 93, displayOutput.getCanvasHeight() - 150, "You Win!", 1 /* GameFont.Roboto */, 48, black);
         displayOutput.drawText(Math.floor(displayOutput.getCanvasWidth() / 2) - 250, displayOutput.getCanvasHeight() - 220, "You defeated all your opponents! \n\n"
             + "You can challenge them to a rematch or play \n"

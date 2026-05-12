@@ -12,6 +12,8 @@ let getInitialLoadingScreenFrame = function ({ globalState }) {
         isDoneLoadingMusic = musicOutput.loadMusic();
         if (!isDoneLoadingDisplayProcessing || !isDoneLoadingSounds || !isDoneLoadingMusic)
             return thisFrame;
+        // Prevents lag when the ChooseOpponentFrame is rendered for the first time
+        preloadImages({ displayProcessing });
         let soundVolume = globalState.saveAndLoadData.loadSoundVolume();
         let musicVolume = globalState.saveAndLoadData.loadMusicVolume();
         soundOutput.setSoundVolume(soundVolume !== null ? soundVolume : 50);
@@ -19,6 +21,13 @@ let getInitialLoadingScreenFrame = function ({ globalState }) {
         let sessionState = generateInitialSessionState();
         globalState.saveAndLoadData.loadSessionState({ sessionState: sessionState });
         return getTitleScreenFrame({ globalState: globalState, sessionState: sessionState, soundOutput: soundOutput, musicOutput: musicOutput, displayProcessing: displayProcessing });
+    };
+    let preloadImages = function ({ displayProcessing }) {
+        let imagesToPreload = [20 /* GameImage.Konqi */, 21 /* GameImage.Katie */, 25 /* GameImage.Stockfish */, 22 /* GameImage.Kiki */, 24 /* GameImage.Tux */, 23 /* GameImage.Wilber */];
+        let offscreenCanvas = displayProcessing.getOffscreenCanvasImage({ width: 50, height: 50 });
+        for (let image of imagesToPreload) {
+            offscreenCanvas.drawImageRotatedClockwise(image, 0, 0, displayProcessing.getWidth(image), displayProcessing.getHeight(image), 0, 0, 0, 10, null);
+        }
     };
     let render = function (displayOutput) {
         displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), STANDARD_BACKGROUND_COLOR, true);

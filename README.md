@@ -27,10 +27,15 @@ See the `built/Data/Font/` folder for more details -- a `license.txt` file is lo
 ##### Images
 
 Image files were created by:
+* Aryeom Han
 * Cburnett
 * Kenney
+* SuperTux development team
+* Tyson Tan
 
 See the `built/Data/Images/` folder for more details -- a `license.txt` file is located in each subfolder.
+
+The Stockfish logo was designed by Klein Maetschke.
 
 ##### Sound effects
 
@@ -42,7 +47,7 @@ See the `built/Data/Sound/` folder for more details -- a `license.txt` file is l
 ##### Music
 
 Music tracks were created by:
-* Juhani Junkala
+* maou
 
 See the `built/Data/Music/` folder for more details -- a `license.txt` file is located in each subfolder.
 

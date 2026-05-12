@@ -3,11 +3,16 @@ import { IDisplayOutput } from "./IDisplay.js";
 import { GameFont } from "./GameFont.js";
 import { GameImage } from "./GameImage.js";
 import { DTColor } from "./DTColor.js";
+import { IOffscreenCanvasImage } from "./IOffscreenCanvasImage.js";
 
 let getTranslatedDisplayOutput = function (displayOutput: IDisplayOutput, xOffsetInPixels: number, yOffsetInPixels: number): IDisplayOutput {
 
 	let drawRectangle = function (x: number, y: number, width: number, height: number, color: DTColor, fill: boolean): void {
 		displayOutput.drawRectangle(x + xOffsetInPixels, y + yOffsetInPixels, width, height, color, fill);
+	};
+
+	let drawRoundedRectangle = function (x: number, y: number, width: number, height: number, radius: number, color: DTColor, fill: boolean): void {
+		displayOutput.drawRoundedRectangle(x + xOffsetInPixels, y + yOffsetInPixels, width, height, radius, color, fill);
 	};
 
 	let drawText = function (x: number, y: number, text: string, font: GameFont, fontSize: number, color: DTColor): void {
@@ -31,8 +36,24 @@ let getTranslatedDisplayOutput = function (displayOutput: IDisplayOutput, xOffse
 			x: number,
 			y: number,
 			degreesScaled: number,
-			scalingFactorScaled: number): void {
-		displayOutput.drawImageRotatedClockwise(image, imageX, imageY, imageWidth, imageHeight, x + xOffsetInPixels, y + yOffsetInPixels, degreesScaled, scalingFactorScaled);
+			scalingFactorScaled: number,
+			additionalOptions: { alphaTimes100?: number } | null): void {
+		
+		displayOutput.drawImageRotatedClockwise(image, imageX, imageY, imageWidth, imageHeight, x + xOffsetInPixels, y + yOffsetInPixels, degreesScaled, scalingFactorScaled, additionalOptions);
+	};
+
+	let drawOffscreenCanvasImageRotatedClockwise = function (
+			offscreenCanvasImage: IOffscreenCanvasImage,
+			imageX: number,
+			imageY: number,
+			imageWidth: number,
+			imageHeight: number,
+			x: number,
+			y: number,
+			degreesScaled: number,
+			scalingFactorScaled: number,
+			additionalOptions: { alphaTimes100?: number } | null): void {
+		displayOutput.drawOffscreenCanvasImageRotatedClockwise(offscreenCanvasImage, imageX, imageY, imageWidth, imageHeight, x + xOffsetInPixels, y + yOffsetInPixels, degreesScaled, scalingFactorScaled, additionalOptions);
 	};
 
 	let getWidth = function (image: GameImage): number {
@@ -45,10 +66,12 @@ let getTranslatedDisplayOutput = function (displayOutput: IDisplayOutput, xOffse
 
 	return {
 		drawRectangle,
+		drawRoundedRectangle,
 		drawText,
 		tryDrawText,
 		drawImage,
 		drawImageRotatedClockwise,
+		drawOffscreenCanvasImageRotatedClockwise,
 		getWidth,
 		getHeight,
 		getCanvasWidth: function () { return displayOutput.getCanvasWidth(); },

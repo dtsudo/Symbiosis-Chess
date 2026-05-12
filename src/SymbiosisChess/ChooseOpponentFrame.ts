@@ -19,6 +19,8 @@ import { getTooltipFrame, TooltipType } from "./TooltipFrame.js";
 import { getChooseOpponentButton } from "./ChooseOpponentButton.js";
 import { getEloSlider } from "./EloSlider.js";
 import { IMouse } from "../DTLibrary/IMouse.js";
+import { GameImage } from "../DTLibrary/GameImage.js";
+import { getTransitionAnimationFrame } from "./TransitionAnimationFrame.js";
 
 let getInactiveMouse = function (): IMouse {
 	return {
@@ -36,6 +38,19 @@ let getChooseOpponentFrame = function ({ globalState, sessionState, soundOutput,
 		y: 0,
 		opponentName: "Tux",
 		elo: getOpponentElo(Opponent.Opponent1),
+		renderGameImage: (displayOutput: IDisplayOutput) => {
+			displayOutput.drawImageRotatedClockwise(
+				GameImage.Tux,
+				0,
+				0,
+				displayOutput.getWidth(GameImage.Tux),
+				displayOutput.getHeight(GameImage.Tux),
+				15,
+				6,
+				0,
+				100,
+				null);
+		},
 		isDesktop: globalState.isDesktop
 	});
 
@@ -44,6 +59,19 @@ let getChooseOpponentFrame = function ({ globalState, sessionState, soundOutput,
 		y: 0,
 		opponentName: "Kiki",
 		elo: getOpponentElo(Opponent.Opponent2),
+		renderGameImage: (displayOutput: IDisplayOutput) => {
+			displayOutput.drawImageRotatedClockwise(
+				GameImage.Kiki,
+				70,
+				0,
+				389,
+				389,
+				0,
+				0,
+				0,
+				23,
+				null);
+		},
 		isDesktop: globalState.isDesktop
 	});
 
@@ -52,6 +80,19 @@ let getChooseOpponentFrame = function ({ globalState, sessionState, soundOutput,
 		y: 0,
 		opponentName: "Wilber",
 		elo: getOpponentElo(Opponent.Opponent3),
+		renderGameImage: (displayOutput: IDisplayOutput) => {
+			displayOutput.drawImageRotatedClockwise(
+				GameImage.Wilber,
+				0,
+				0,
+				displayOutput.getWidth(GameImage.Wilber),
+				displayOutput.getHeight(GameImage.Wilber),
+				3,
+				0,
+				0,
+				45,
+				null);
+		},
 		isDesktop: globalState.isDesktop
 	});
 
@@ -60,6 +101,19 @@ let getChooseOpponentFrame = function ({ globalState, sessionState, soundOutput,
 		y: 0,
 		opponentName: "Konqi",
 		elo: getOpponentElo(Opponent.Opponent4),
+		renderGameImage: (displayOutput: IDisplayOutput) => {
+			displayOutput.drawImageRotatedClockwise(
+				GameImage.Konqi,
+				0,
+				0,
+				displayOutput.getWidth(GameImage.Konqi),
+				displayOutput.getHeight(GameImage.Konqi),
+				5,
+				-3,
+				0,
+				3,
+				null);
+		},
 		isDesktop: globalState.isDesktop
 	});
 
@@ -68,6 +122,19 @@ let getChooseOpponentFrame = function ({ globalState, sessionState, soundOutput,
 		y: 0,
 		opponentName: "Katie",
 		elo: getOpponentElo(Opponent.Opponent5),
+		renderGameImage: (displayOutput: IDisplayOutput) => {
+			displayOutput.drawImageRotatedClockwise(
+				GameImage.Katie,
+				0,
+				0,
+				displayOutput.getWidth(GameImage.Katie),
+				displayOutput.getHeight(GameImage.Katie),
+				5,
+				-3,
+				0,
+				3,
+				null);
+		},
 		isDesktop: globalState.isDesktop
 	});
 
@@ -76,6 +143,19 @@ let getChooseOpponentFrame = function ({ globalState, sessionState, soundOutput,
 		y: 0,
 		opponentName: "Stockfish",
 		elo: sessionState.customOpponentElo,
+		renderGameImage: (displayOutput: IDisplayOutput) => {
+			displayOutput.drawImageRotatedClockwise(
+				GameImage.Stockfish,
+				0,
+				0,
+				displayOutput.getWidth(GameImage.Stockfish),
+				displayOutput.getHeight(GameImage.Stockfish),
+				5,
+				0,
+				0,
+				17,
+				null);
+		},
 		isDesktop: globalState.isDesktop
 	});
 
@@ -120,15 +200,17 @@ let getChooseOpponentFrame = function ({ globalState, sessionState, soundOutput,
 		customOpponentButton.setX(Math.floor(displayProcessing.getCanvasWidth() / 2) - 300);
 		customOpponentButton.setY(displayProcessing.getCanvasHeight() - 690);
 
-		eloSlider.setX(Math.floor(displayProcessing.getCanvasWidth() / 2) - 100);
+		eloSlider.setX(Math.floor(displayProcessing.getCanvasWidth() / 2) - 30);
 		eloSlider.setY(displayProcessing.getCanvasHeight() - 680);
 	};
 
 	updateUI(displayProcessing);
 
-	let getNextFrame: getNextFrame = function ({ keyboardInput, mouseInput, previousKeyboardInput, previousMouseInput, displayProcessing, soundOutput, musicOutput, thisFrame }) {
+	let getNextFrame: getNextFrame = function ({ keyboardInput, mouseInput, previousKeyboardInput, previousMouseInput, displayProcessing, soundOutput, musicOutput, thisFrame, elapsedMicrosThisFrame }) {
 
 		updateUI(displayProcessing);
+
+		globalState.background.processFrame({ elapsedMicrosThisFrame });
 
 		let selectedOpponent: Opponent | null = null;
 
@@ -229,10 +311,34 @@ let getChooseOpponentFrame = function ({ globalState, sessionState, soundOutput,
 
 			let gameFrame = getGameFrame({ globalState, sessionState, soundOutput, musicOutput, displayProcessing });
 
-			if (tooltipType !== null) 
-				return getTooltipFrame({ tooltipType, isStartOfGame: true, gameFrame, globalState, sessionState, soundOutput, musicOutput, displayProcessing });
+			if (tooltipType !== null) {
+				let tooltipFrame = getTooltipFrame({
+					tooltipType,
+					isStartOfGame: true,
+					gameFrame,
+					globalState,
+					sessionState,
+					soundOutput,
+					musicOutput,
+					displayProcessing
+				});
+				
+				return getTransitionAnimationFrame({
+					oldFrame: thisFrame,
+					newFrame: tooltipFrame,
+					displayProcessing,
+					shouldKeepProcessingOldFrame: true,
+					handleOldFrameCanvasResizing: function (displayProcessing) { }
+				});
+			}
 
-			return gameFrame;
+			return getTransitionAnimationFrame({
+				oldFrame: thisFrame,
+				newFrame: gameFrame,
+				displayProcessing,
+				shouldKeepProcessingOldFrame: true,
+				handleOldFrameCanvasResizing: function (displayProcessing) { }
+			});
 		}
 
 		if (keyboardInput.isPressed(Key.Esc) && !previousKeyboardInput.isPressed(Key.Esc)) {
@@ -249,6 +355,8 @@ let getChooseOpponentFrame = function ({ globalState, sessionState, soundOutput,
 
 	let render = function (displayOutput: IDisplayOutput) {
 		displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), STANDARD_BACKGROUND_COLOR, true);
+
+		globalState.background.render(displayOutput);
 
 		displayOutput.drawText(
 			Math.floor(displayOutput.getCanvasWidth() / 2) - 254,

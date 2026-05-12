@@ -29,6 +29,7 @@ import { IMouse } from "../DTLibrary/IMouse.js";
 import { Chess } from "../ChessJs/chess.js";
 import { Opponent } from "./Opponent.js";
 import { getTooltipFrame } from "./TooltipFrame.js";
+import { getChessboardAvatars } from "./ChessboardAvatars.js";
 
 let getCustomMouse = function ({ x, y }: { x: number, y: number }): IMouse {
 	return {
@@ -43,6 +44,11 @@ let getGameFrame = function ({ globalState, sessionState, soundOutput, musicOutp
 
 	let CHESSBOARD_UI_WIDTH_IN_PIXELS = 552;
 
+	let chessboardAvatars = getChessboardAvatars({ gameState: sessionState.gameState!, displayProcessing });
+	let shouldRenderChessboardAvatars = false;
+	let chessboardAvatars_xOffset = 0;
+	let chessboardAvatars_yOffset = 0;
+	
 	let chessboardUI = getChessboardUI({ boardState: sessionState.gameState!.boardState, widthInPixels: CHESSBOARD_UI_WIDTH_IN_PIXELS });
 
 	let gameFrameButtons = getGameFrameButtons({ globalState: globalState, gameState: sessionState.gameState!, isLandscapeOrientation: displayProcessing.isLandscapeOrientation() });
@@ -73,9 +79,13 @@ let getGameFrame = function ({ globalState, sessionState, soundOutput, musicOutp
 		let canvasHeight = displayProcessing.getCanvasHeight();
 
 		if (displayProcessing.isLandscapeOrientation()) {
-			chessboardUI_xOffset = 54 + Math.floor((canvasWidth - 1000) / 2);
+			shouldRenderChessboardAvatars = canvasWidth >= 1200;
+			
+			chessboardUI_xOffset = shouldRenderChessboardAvatars
+				? (104 + Math.floor((canvasWidth - 1000) / 2)) 
+				: (54 + Math.floor((canvasWidth - 1000) / 2));
 			chessboardUI_yOffset = canvasHeight - 39 - CHESSBOARD_UI_WIDTH_IN_PIXELS;
-
+			
 			gameFrameButtons_xOffset = chessboardUI_xOffset + CHESSBOARD_UI_WIDTH_IN_PIXELS + 20;
 			gameFrameButtons_yOffset = chessboardUI_yOffset;
 
@@ -84,7 +94,12 @@ let getGameFrame = function ({ globalState, sessionState, soundOutput, musicOutp
 
 			powerTextDisplay_xOffset = chessboardUI_xOffset + 2;
 			powerTextDisplay_yOffset = chessboardUI_yOffset - 10;
+
+			chessboardAvatars_xOffset = chessboardUI_xOffset - 100;
+			chessboardAvatars_yOffset = chessboardUI_yOffset;
 		} else {
+			shouldRenderChessboardAvatars = false;
+			
 			chessboardUI_xOffset = 14;
 			chessboardUI_yOffset = canvasHeight - 10 - CHESSBOARD_UI_WIDTH_IN_PIXELS;
 
@@ -96,6 +111,9 @@ let getGameFrame = function ({ globalState, sessionState, soundOutput, musicOutp
 
 			powerTextDisplay_xOffset = chessboardUI_xOffset + 2;
 			powerTextDisplay_yOffset = chessboardUI_yOffset - 10;
+
+			chessboardAvatars_xOffset = 0;
+			chessboardAvatars_yOffset = 0;
 		}
 	};
 
@@ -104,6 +122,8 @@ let getGameFrame = function ({ globalState, sessionState, soundOutput, musicOutp
 	let getNextFrame: getNextFrame = function ({ keyboardInput, mouseInput, previousKeyboardInput, previousMouseInput, displayProcessing, soundOutput, musicOutput, thisFrame, elapsedMicrosThisFrame }) {
 
 		updateUI(displayProcessing);
+		
+		chessboardAvatars.processFrame({ gameState: sessionState.gameState!, elapsedMicrosThisFrame });
 
 		if (sessionState.gameState!.isGameCompleted && gameCompletedPanel === null) {
 			gameCompletedPanel = getGameCompletedPanel({ globalState, gameState: sessionState.gameState!, displayProcessing });
@@ -269,6 +289,9 @@ let getGameFrame = function ({ globalState, sessionState, soundOutput, musicOutp
 	let render = function (displayOutput: IDisplayOutput) {
 		displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), STANDARD_BACKGROUND_COLOR, true);
 
+		if (shouldRenderChessboardAvatars)
+			chessboardAvatars.render(getTranslatedDisplayOutput(displayOutput, chessboardAvatars_xOffset, chessboardAvatars_yOffset));
+		
 		chessboardUI.render(getTranslatedDisplayOutput(displayOutput, chessboardUI_xOffset, chessboardUI_yOffset));
 
 		gameFrameButtons.render(getTranslatedDisplayOutput(displayOutput, gameFrameButtons_xOffset, gameFrameButtons_yOffset));

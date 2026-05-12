@@ -88,7 +88,8 @@ let getSoundVolumePicker = function ({ xPos, yPos, initialVolume, color, scaling
 			xPos,
 			yPos,
 			0,
-			(128 / 2) * scalingFactor);
+			(128 / 2) * scalingFactor,
+			null);
 
 		displayOutput.drawRectangle(
 			xPos + 50 * scalingFactor,

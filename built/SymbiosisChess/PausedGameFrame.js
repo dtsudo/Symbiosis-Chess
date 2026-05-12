@@ -20,6 +20,7 @@ let getPausedGameFrame = function ({ globalState, sessionState, soundOutput, mus
         y: 0,
         width: 300,
         height: 100,
+        roundedCornerRadius: 10,
         backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
@@ -35,6 +36,7 @@ let getPausedGameFrame = function ({ globalState, sessionState, soundOutput, mus
         y: 0,
         width: 300,
         height: 100,
+        roundedCornerRadius: 10,
         backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
@@ -100,8 +102,8 @@ let getPausedGameFrame = function ({ globalState, sessionState, soundOutput, mus
     let render = function (displayOutput) {
         underlyingFrame.render(displayOutput);
         displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), { r: 0, g: 0, b: 0, alpha: 110 }, true);
-        displayOutput.drawRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 200, displayOutput.getCanvasHeight() - 600, 400, 500, { r: 240, g: 240, b: 240, alpha: 255 }, true);
-        displayOutput.drawRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 200, displayOutput.getCanvasHeight() - 600, 400, 500, black, false);
+        displayOutput.drawRoundedRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 200, displayOutput.getCanvasHeight() - 600, 400, 500, 10, { r: 240, g: 240, b: 240, alpha: 255 }, true);
+        displayOutput.drawRoundedRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 200, displayOutput.getCanvasHeight() - 600, 400, 500, 10, black, false);
         volumePicker.render(displayOutput);
         continueButton.render(displayOutput);
         backToTitleScreenButton.render(displayOutput);

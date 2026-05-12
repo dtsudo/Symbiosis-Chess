@@ -1,5 +1,7 @@
 
+import { drawImageRotatedClockwise_Helper, drawOffscreenCanvasImageRotatedClockwise_Helper } from "./CanvasDisplay_Helper.js";
 import { GameImage, getImageNames, getFilename } from "./GameImage.js";
+import { IOffscreenCanvasImage } from "./IOffscreenCanvasImage.js";
 
 let getCanvasDisplayImages = function ({ getCurrentCanvasHeight, imageSmoothingEnabled, canvasScalingFactor, canvas }: { getCurrentCanvasHeight: () => number, imageSmoothingEnabled: boolean, canvasScalingFactor: number, canvas: HTMLCanvasElement }) {
 
@@ -8,7 +10,6 @@ let getCanvasDisplayImages = function ({ getCurrentCanvasHeight, imageSmoothingE
 	let heightDict: { [index: number]: number } = {};
 
 	let context: CanvasRenderingContext2D | null = null;
-	let radianConversion = 1.0 / 128.0 * (2.0 * Math.PI / 360.0);
 
 	let numberOfImagesLoaded = 0;
 
@@ -51,32 +52,64 @@ let getCanvasDisplayImages = function ({ getCurrentCanvasHeight, imageSmoothingE
 			x: number,
 			y: number,
 			degreesScaled: number,
-			scalingFactorScaled: number) {
+			scalingFactorScaled: number,
+			additionalOptions: { alphaTimes100?: number } | null) {
 
 		if (context === null) {
 			context = canvas.getContext("2d", { alpha: false })!;
+			context.setTransform(canvasScalingFactor, 0, 0, canvasScalingFactor, 0, 0);
 			context.imageSmoothingEnabled = imageSmoothingEnabled;
 		}
 
-		let scaledHeight = imageHeight * scalingFactorScaled / 128;
-		y = Math.floor(getCurrentCanvasHeight() - y - scaledHeight);
+		drawImageRotatedClockwise_Helper(
+			context,
+			getCurrentCanvasHeight(),
+			canvasScalingFactor,
+			imgDict,
+			image,
+			imageX,
+			imageY,
+			imageWidth,
+			imageHeight,
+			x,
+			y,
+			degreesScaled,
+			scalingFactorScaled,
+			additionalOptions);
+	};
 
-		let img = imgDict[image]!;
+	let drawOffscreenCanvasImageRotatedClockwise = function (
+		offscreenCanvasImage: IOffscreenCanvasImage,
+		imageX: number,
+		imageY: number,
+		imageWidth: number,
+		imageHeight: number,
+		x: number,
+		y: number,
+		degreesScaled: number,
+		scalingFactorScaled: number,
+		additionalOptions: { alphaTimes100?: number } | null) {
 
-		let scalingFactor = scalingFactorScaled / 128.0;
-
-		context.translate(x, y);
-		context.scale(scalingFactor, scalingFactor);
-
-		if (degreesScaled !== 0) {
-			context.translate(imageWidth / 2, imageHeight / 2);
-			context.rotate(degreesScaled * radianConversion);
-			context.translate(-imageWidth / 2, -imageHeight / 2);
+		if (context === null) {
+			context = canvas.getContext("2d", { alpha: false })!;
+			context.setTransform(canvasScalingFactor, 0, 0, canvasScalingFactor, 0, 0);
+			context.imageSmoothingEnabled = imageSmoothingEnabled;
 		}
 
-		context.drawImage(img, imageX, imageY, imageWidth, imageHeight, 0, 0, imageWidth, imageHeight);
-
-		context.setTransform(canvasScalingFactor, 0, 0, canvasScalingFactor, 0, 0);
+		drawOffscreenCanvasImageRotatedClockwise_Helper(
+			context,
+			getCurrentCanvasHeight(),
+			canvasScalingFactor,
+			offscreenCanvasImage,
+			imageX,
+			imageY,
+			imageWidth,
+			imageHeight,
+			x,
+			y,
+			degreesScaled,
+			scalingFactorScaled,
+			additionalOptions);
 	};
 
 	let getWidth = function (image: GameImage): number {
@@ -88,15 +121,21 @@ let getCanvasDisplayImages = function ({ getCurrentCanvasHeight, imageSmoothingE
 	};
 
 	let drawImage = function (image: GameImage, x: number, y: number) {
-		drawImageRotatedClockwise(image, 0, 0, widthDict[image]!, heightDict[image]!, x, y, 0, 128);
+		drawImageRotatedClockwise(image, 0, 0, widthDict[image]!, heightDict[image]!, x, y, 0, 128, null);
+	};
+
+	let getImageDictionary = function () {
+		return imgDict;
 	};
 
 	return {
 		loadImages,
 		drawImage,
 		drawImageRotatedClockwise,
+		drawOffscreenCanvasImageRotatedClockwise,
 		getWidth,
-		getHeight
+		getHeight,
+		getImageDictionary
 	};
 };
 

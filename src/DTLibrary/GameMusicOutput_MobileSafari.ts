@@ -19,7 +19,9 @@ let getMusicOutput_MobileSafari = function ({ browserWindow }: { browserWindow: 
 			if (musicDictionary[musicName] !== undefined)
 				continue;
 
-			let musicPath = "Data/Music/" + getMusicInfo(musicName).flacFilename + "?doNotCache=" + Date.now().toString();
+			let musicInfo = getMusicInfo(musicName);
+			
+			let musicPath = "Data/Music/" + (musicInfo.flacFilename !== null ? musicInfo.flacFilename : musicInfo.filename) + "?doNotCache=" + Date.now().toString();
 
 			musicDictionary[musicName] = null;
 

@@ -19,7 +19,14 @@ let getImageNames = function () {
         16 /* GameImage.BlackKnight */,
         17 /* GameImage.BlackBishop */,
         18 /* GameImage.BlackQueen */,
-        19 /* GameImage.BlackKing */
+        19 /* GameImage.BlackKing */,
+        20 /* GameImage.Konqi */,
+        21 /* GameImage.Katie */,
+        22 /* GameImage.Kiki */,
+        23 /* GameImage.Wilber */,
+        24 /* GameImage.Tux */,
+        25 /* GameImage.Stockfish */,
+        26 /* GameImage.SinglePlayer */
     ];
 };
 let getFilename = function (image) {
@@ -44,6 +51,13 @@ let getFilename = function (image) {
         case 17 /* GameImage.BlackBishop */: return "Cburnett/BlackBishop.png";
         case 18 /* GameImage.BlackQueen */: return "Cburnett/BlackQueen.png";
         case 19 /* GameImage.BlackKing */: return "Cburnett/BlackKing.png";
+        case 20 /* GameImage.Konqi */: return "Konqi/Mascot_konqi-app-game.png";
+        case 21 /* GameImage.Katie */: return "Katie/Mascot_konqi-app-dev-katie.png";
+        case 22 /* GameImage.Kiki */: return "Kiki/Kiki.png";
+        case 23 /* GameImage.Wilber */: return "Wilber/wilber-big.png";
+        case 24 /* GameImage.Tux */: return "Tux/tux_body_run-1.png";
+        case 25 /* GameImage.Stockfish */: return "Stockfish/icon_512x512.png";
+        case 26 /* GameImage.SinglePlayer */: return "Kenney/singleplayer_blue.png";
     }
 };
 export { getImageNames, getFilename };

@@ -1,8 +1,10 @@
 
 import { black } from "../DTLibrary/DTColor.js";
 import { GameFont } from "../DTLibrary/GameFont.js";
+import { GameImage } from "../DTLibrary/GameImage.js";
 import { IDisplayOutput } from "../DTLibrary/IDisplay.js";
 import { IMouse } from "../DTLibrary/IMouse.js";
+import { getTranslatedDisplayOutput } from "../DTLibrary/TranslatedDisplayOutput.js";
 import { Button, getButton, STANDARD_CLICK_COLOR, STANDARD_HOVER_COLOR, STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR } from "./Button.js";
 
 let getChooseOpponentButton = function ({
@@ -10,12 +12,14 @@ let getChooseOpponentButton = function ({
 			y,
 			opponentName,
 			elo,
+			renderGameImage,
 			isDesktop
 		}: {
 			x: number,
 			y: number,
 			opponentName: string,
 			elo: number,
+			renderGameImage: (displayOutput: IDisplayOutput) => void,
 			isDesktop: boolean
 		}) {
 
@@ -24,6 +28,7 @@ let getChooseOpponentButton = function ({
 		y: y,
 		width: 600,
 		height: 70,
+		roundedCornerRadius: null,
 		backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
 		hoverColor: STANDARD_HOVER_COLOR,
 		clickColor: STANDARD_CLICK_COLOR,
@@ -61,8 +66,10 @@ let getChooseOpponentButton = function ({
 	let render = function (displayOutput: IDisplayOutput): void {
 		button.render(displayOutput);
 
+		renderGameImage(getTranslatedDisplayOutput(displayOutput, x, y));
+
 		displayOutput.drawText(
-			x + 10,
+			x + 80,
 			y + 60,
 			opponentName,
 			GameFont.Roboto,
@@ -70,7 +77,7 @@ let getChooseOpponentButton = function ({
 			black);
 
 		displayOutput.drawText(
-			x + 10,
+			x + 80,
 			y + 30,
 			"Elo: " + elo,
 			GameFont.Roboto,

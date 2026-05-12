@@ -9,6 +9,7 @@ let getResignConfirmationFrame = function ({ globalState, sessionState, displayP
         y: 0,
         width: 200,
         height: 100,
+        roundedCornerRadius: 10,
         backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
@@ -24,6 +25,7 @@ let getResignConfirmationFrame = function ({ globalState, sessionState, displayP
         y: 0,
         width: 200,
         height: 100,
+        roundedCornerRadius: 10,
         backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
@@ -75,8 +77,8 @@ let getResignConfirmationFrame = function ({ globalState, sessionState, displayP
     let render = function (displayOutput) {
         underlyingFrame.render(displayOutput);
         displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), { r: 0, g: 0, b: 0, alpha: 110 }, true);
-        displayOutput.drawRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 275, displayOutput.getCanvasHeight() - 500, 550, 300, { r: 240, g: 240, b: 240, alpha: 255 }, true);
-        displayOutput.drawRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 275, displayOutput.getCanvasHeight() - 500, 550, 300, black, false);
+        displayOutput.drawRoundedRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 275, displayOutput.getCanvasHeight() - 500, 550, 300, 10, { r: 240, g: 240, b: 240, alpha: 255 }, true);
+        displayOutput.drawRoundedRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 275, displayOutput.getCanvasHeight() - 500, 550, 300, 10, black, false);
         displayOutput.drawText(Math.floor(displayOutput.getCanvasWidth() / 2) - 230, displayOutput.getCanvasHeight() - 250, "Are you sure you want to resign?", 1 /* GameFont.Roboto */, 32, black);
         yesButton.render(displayOutput);
         noButton.render(displayOutput);

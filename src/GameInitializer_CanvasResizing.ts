@@ -56,9 +56,15 @@ let initializeCanvasResizing = function ({ debugMode, browserDocument, browserWi
 		if (isLandscape) {
 			newCanvasWidth = canvasScalingFactor * Math.max(MINIMUM_WINDOW_LONG_EDGE, Math.round((innerWidth / innerHeight) * MINIMUM_WINDOW_SHORT_EDGE));
 			newCanvasHeight = canvasScalingFactor * MINIMUM_WINDOW_SHORT_EDGE;
+			
+			if (newCanvasWidth > newCanvasHeight * 5)
+				newCanvasWidth = newCanvasHeight * 5;
 		} else {
 			newCanvasWidth = canvasScalingFactor * MINIMUM_WINDOW_SHORT_EDGE;
 			newCanvasHeight = canvasScalingFactor * Math.max(MINIMUM_WINDOW_LONG_EDGE, Math.round((innerHeight / innerWidth) * MINIMUM_WINDOW_SHORT_EDGE));
+			
+			if (newCanvasHeight > newCanvasWidth * 5)
+				newCanvasHeight = newCanvasWidth * 5;
 		}
 
 		if (newCanvasWidth !== canvas.width)

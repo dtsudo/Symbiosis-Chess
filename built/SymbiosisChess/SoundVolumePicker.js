@@ -57,7 +57,7 @@ let getSoundVolumePicker = function ({ xPos, yPos, initialVolume, color, scaling
                 dtColor = white;
                 break;
         }
-        displayOutput.drawImageRotatedClockwise(gameImage, 0, 0, 100, 100, xPos, yPos, 0, (128 / 2) * scalingFactor);
+        displayOutput.drawImageRotatedClockwise(gameImage, 0, 0, 100, 100, xPos, yPos, 0, (128 / 2) * scalingFactor, null);
         displayOutput.drawRectangle(xPos + 50 * scalingFactor, yPos + 10 * scalingFactor, 100 * scalingFactor + 1, 30 * scalingFactor + 1, dtColor, false);
         if (currentVolume > 0)
             displayOutput.drawRectangle(xPos + 50 * scalingFactor, yPos + 10 * scalingFactor, currentVolume * scalingFactor, 30 * scalingFactor + 1, dtColor, true);

@@ -9,6 +9,7 @@ import { getCurrentVersion } from "../DTLibrary/VersionInfo.js";
 import { getChooseOpponentFrame } from "./ChooseOpponentFrame.js";
 import { getResetDataConfirmationFrame } from "./ResetDataConfirmationFrame.js";
 import { getYouWinFrame } from "./YouWinFrame.js";
+import { getTransitionAnimationFrame } from "./TransitionAnimationFrame.js";
 let getTitleScreenFrame = function ({ globalState, sessionState, soundOutput, musicOutput, displayProcessing }) {
     let volumePicker = getSoundAndMusicVolumePicker({
         xPos: 0,
@@ -23,6 +24,7 @@ let getTitleScreenFrame = function ({ globalState, sessionState, soundOutput, mu
         y: 0,
         width: 300,
         height: 100,
+        roundedCornerRadius: 10,
         backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
@@ -38,6 +40,7 @@ let getTitleScreenFrame = function ({ globalState, sessionState, soundOutput, mu
         y: 5,
         width: 145,
         height: 80,
+        roundedCornerRadius: 10,
         backgroundColor: STANDARD_SECONDARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
@@ -53,6 +56,7 @@ let getTitleScreenFrame = function ({ globalState, sessionState, soundOutput, mu
         y: globalState.isDesktop ? 10 : 20,
         width: 145,
         height: 81,
+        roundedCornerRadius: 10,
         backgroundColor: STANDARD_SECONDARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
@@ -63,6 +67,7 @@ let getTitleScreenFrame = function ({ globalState, sessionState, soundOutput, mu
         fontSize: 20,
         isDesktop: globalState.isDesktop
     });
+    let startedTransitionFrame = false;
     let updateUI = function (displayProcessing) {
         startOrContinueButton.setX(Math.floor(displayProcessing.getCanvasWidth() / 2) - 150);
         startOrContinueButton.setY(displayProcessing.getCanvasHeight() - 400);
@@ -72,18 +77,33 @@ let getTitleScreenFrame = function ({ globalState, sessionState, soundOutput, mu
         creditsButton.setX(displayProcessing.getCanvasWidth() - 150);
     };
     updateUI(displayProcessing);
-    let getNextFrame = function ({ keyboardInput, mouseInput, previousKeyboardInput, previousMouseInput, displayProcessing, soundOutput, musicOutput, thisFrame }) {
+    let getNextFrame = function ({ keyboardInput, mouseInput, previousKeyboardInput, previousMouseInput, displayProcessing, soundOutput, musicOutput, thisFrame, elapsedMicrosThisFrame }) {
+        globalState.background.processFrame({ elapsedMicrosThisFrame });
         updateUI(displayProcessing);
-        musicOutput.playMusic(1 /* GameMusic.ChiptuneLevel3 */, 100);
-        volumePicker.processFrame({ mouseInput, previousMouseInput });
-        soundOutput.setSoundVolume(volumePicker.getCurrentSoundVolume());
-        musicOutput.setMusicVolume(volumePicker.getCurrentMusicVolume());
-        globalState.saveAndLoadData.saveSoundAndMusicVolume({ soundVolume: soundOutput.getSoundVolume(), musicVolume: musicOutput.getMusicVolume() });
+        if (!startedTransitionFrame) {
+            musicOutput.playMusic(0 /* GameMusic.Scifi */, 100);
+            volumePicker.processFrame({ mouseInput, previousMouseInput });
+            soundOutput.setSoundVolume(volumePicker.getCurrentSoundVolume());
+            musicOutput.setMusicVolume(volumePicker.getCurrentMusicVolume());
+            globalState.saveAndLoadData.saveSoundAndMusicVolume({
+                soundVolume: soundOutput.getSoundVolume(),
+                musicVolume: musicOutput.getMusicVolume()
+            });
+        }
         let wasStartOrContinueButtonClicked = startOrContinueButton.processFrame({ mouseInput }).wasClicked;
         if (wasStartOrContinueButtonClicked) {
             soundOutput.playSound(0 /* GameSound.Click */, 100);
-            if (sessionState.gameState)
-                return getGameFrame({ globalState, sessionState, soundOutput, musicOutput, displayProcessing });
+            if (sessionState.gameState) {
+                let gameFrame = getGameFrame({ globalState, sessionState, soundOutput, musicOutput, displayProcessing });
+                startedTransitionFrame = true;
+                return getTransitionAnimationFrame({
+                    oldFrame: thisFrame,
+                    newFrame: gameFrame,
+                    displayProcessing,
+                    shouldKeepProcessingOldFrame: true,
+                    handleOldFrameCanvasResizing: function (displayProcessing) { }
+                });
+            }
             else if (sessionState.hasStarted && sessionState.highestUnlockedOpponent === 5 /* Opponent.OpponentCustom */ && !sessionState.hasDisplayedYouWinTooltip)
                 return getYouWinFrame({
                     underlyingFrame: getChooseOpponentFrame({ globalState, sessionState, soundOutput, musicOutput, displayProcessing }),
@@ -114,6 +134,7 @@ let getTitleScreenFrame = function ({ globalState, sessionState, soundOutput, mu
     };
     let render = function (displayOutput) {
         displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), STANDARD_BACKGROUND_COLOR, true);
+        globalState.background.render(displayOutput);
         displayOutput.drawText(Math.floor(displayOutput.getCanvasWidth() / 2) - 236, displayOutput.getCanvasHeight() - 100, "Symbiosis Chess", 1 /* GameFont.Roboto */, 64, black);
         volumePicker.render(displayOutput);
         startOrContinueButton.render(displayOutput);

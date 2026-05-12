@@ -37,6 +37,7 @@ let getInstructionsScreenFrame = function ({ globalState, sessionState, soundOut
 		y: 0,
 		width: 300,
 		height: 100,
+		roundedCornerRadius: 10,
 		backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
 		hoverColor: STANDARD_HOVER_COLOR,
 		clickColor: STANDARD_CLICK_COLOR,
@@ -55,9 +56,11 @@ let getInstructionsScreenFrame = function ({ globalState, sessionState, soundOut
 
 	updateUI(displayProcessing);
 
-	let getNextFrame: getNextFrame = function ({ keyboardInput, mouseInput, previousKeyboardInput, previousMouseInput, displayProcessing, soundOutput, musicOutput, thisFrame }) {
+	let getNextFrame: getNextFrame = function ({ keyboardInput, mouseInput, previousKeyboardInput, previousMouseInput, displayProcessing, soundOutput, musicOutput, thisFrame, elapsedMicrosThisFrame }) {
 
 		updateUI(displayProcessing);
+
+		globalState.background.processFrame({ elapsedMicrosThisFrame });
 
 		volumePicker.processFrame({ mouseInput, previousMouseInput });
 		soundOutput.setSoundVolume(volumePicker.getCurrentSoundVolume());
@@ -82,6 +85,8 @@ let getInstructionsScreenFrame = function ({ globalState, sessionState, soundOut
 
 	let render = function (displayOutput: IDisplayOutput) {
 		displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), STANDARD_BACKGROUND_COLOR, true);
+
+		globalState.background.render(displayOutput);
 
 		displayOutput.drawText(
 			Math.floor(displayOutput.getCanvasWidth() / 2) - 167,

@@ -345,7 +345,8 @@ let getChessboardUI = function ({ boardState, widthInPixels }: { boardState: Boa
 						i * widthOfChessSquare,
 						j * widthOfChessSquare,
 						0,
-						Math.floor(128 * widthOfChessSquare / 500));
+						Math.floor(128 * widthOfChessSquare / 500),
+						null);
 				}
 			}
 		}
@@ -401,7 +402,8 @@ let getChessboardUI = function ({ boardState, widthInPixels }: { boardState: Boa
 					p.x,
 					p.y,
 					0,
-					Math.floor(128 * widthOfChessSquare / 500));
+					Math.floor(128 * widthOfChessSquare / 500),
+					null);
 			}
 		}
 	};

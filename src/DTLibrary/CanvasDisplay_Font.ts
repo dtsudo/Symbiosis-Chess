@@ -1,13 +1,16 @@
 
 import { GameFont, getFontFilename, getFontNames } from "./GameFont.js";
 import { DTColor } from "./DTColor.js";
+import { drawText_Helper } from "./CanvasDisplay_Helper.js";
 
 let getCanvasDisplayFont = function ({
 			canvas,
+			canvasScalingFactor,
 			browserDocument,
 			getCurrentCanvasHeight
 		}: {
 			canvas: HTMLCanvasElement,
+			canvasScalingFactor: number,
 			browserDocument: Document,
 			getCurrentCanvasHeight: () => number
 		}) {
@@ -50,30 +53,21 @@ let getCanvasDisplayFont = function ({
 	};
 
 	let drawText = function (x: number, y: number, str: string, fontName: GameFont, fontSize: number, color: DTColor) {
-		if (context === null)
+		if (context === null) {
 			context = canvas.getContext("2d", { alpha: false })!;
-
-		x = Math.floor(x);
-		y = Math.floor(getCurrentCanvasHeight() - y - 1);
-
-		let lineHeight = fontSize;
-		let red = color.r;
-		let green = color.g;
-		let blue = color.b;
-		let alpha = color.alpha;
-
-		context.textBaseline = "top";
-		context.fillStyle = "rgba(" + red.toString() + ", " + green.toString() + ", " + blue.toString() + ", " + (alpha / 255).toString() + ")";
-		context.strokeStyle = "rgba(" + red.toString() + ", " + green.toString() + ", " + blue.toString() + ", " + (alpha / 255).toString() + ")";
-		context.font = fontSize + 'px "' + fontDictionary[fontName] + '"';
-
-		let strArray = str.split("\n");
-		let lineY = y;
-
-		for (let i = 0; i < strArray.length; i++) {
-			context.fillText(strArray[i]!, x, Math.round(lineY));
-			lineY += lineHeight;
+			context.setTransform(canvasScalingFactor, 0, 0, canvasScalingFactor, 0, 0);
 		}
+
+		drawText_Helper(
+			context,
+			getCurrentCanvasHeight(),
+			fontDictionary,
+			x,
+			y,
+			str,
+			fontName,
+			fontSize,
+			color);
 	};
 
 	let tryDrawText = function (x: number, y: number, str: string, fontName: GameFont, fontSize: number, color: DTColor) {
@@ -82,11 +76,16 @@ let getCanvasDisplayFont = function ({
 
 		drawText(x, y, str, fontName, fontSize, color);
 	};
+	
+	let getFontDictionary = function () {
+		return fontDictionary;
+	};
 
 	return {
 		loadFonts,
 		drawText,
-		tryDrawText
+		tryDrawText,
+		getFontDictionary
 	};
 };
 

@@ -1,5 +1,6 @@
 
 import { BuildType } from "../DTLibrary/BuildType.js";
+import { Background } from "./Background.js";
 import { SaveAndLoadData } from "./SaveAndLoadData.js";
 import { StockfishWrapper } from "./StockfishWrapper.js";
 
@@ -8,7 +9,8 @@ type GlobalState = {
 	isDesktop: boolean,
 	debugMode: boolean,
 	saveAndLoadData: SaveAndLoadData,
-	stockfishWrapper: StockfishWrapper
+	stockfishWrapper: StockfishWrapper,
+	background: Background
 }
 
 export { GlobalState };

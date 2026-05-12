@@ -42,6 +42,7 @@ let getGameCompletedPanel = function ({ globalState, gameState, displayProcessin
 		y: 0,
 		width: 200,
 		height: 80,
+		roundedCornerRadius: 10,
 		backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
 		hoverColor: STANDARD_HOVER_COLOR,
 		clickColor: STANDARD_CLICK_COLOR,
@@ -131,19 +132,21 @@ let getGameCompletedPanel = function ({ globalState, gameState, displayProcessin
 		if (elapsedMicros < ELAPSED_MICROS_UNTIL_PANEL_APPEARS)
 			return;
 
-		displayOutput.drawRectangle(
+		displayOutput.drawRoundedRectangle(
 			panelX,
 			panelY,
 			panelWidth,
 			panelHeight,
+			10,
 			{ r: 240, g: 240, b: 240, alpha: 255 },
 			true);
 
-		displayOutput.drawRectangle(
+		displayOutput.drawRoundedRectangle(
 			panelX,
 			panelY,
 			panelWidth,
 			panelHeight,
+			10,
 			black,
 			false);
 

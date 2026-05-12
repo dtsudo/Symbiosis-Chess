@@ -1,6 +1,6 @@
-import { black, white } from "../DTLibrary/DTColor.js";
+import { black } from "../DTLibrary/DTColor.js";
 import { clearSessionState } from "./SessionState.js";
-import { getButton, STANDARD_CLICK_COLOR, STANDARD_HOVER_COLOR, STANDARD_SECONDARY_BUTTON_BACKGROUND_COLOR } from "./Button.js";
+import { getButton, STANDARD_CLICK_COLOR, STANDARD_HOVER_COLOR, STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR } from "./Button.js";
 import { getTitleScreenFrame } from "./TitleScreenFrame.js";
 import { getEmptyKeyboard } from "../DTLibrary/EmptyKeyboard.js";
 import { getEmptyMouse } from "../DTLibrary/EmptyMouse.js";
@@ -8,38 +8,40 @@ let getResetDataConfirmationFrame = function ({ underlyingFrame, globalState, se
     let yesButton = getButton({
         x: 0,
         y: 0,
-        width: 150,
-        height: 40,
-        backgroundColor: STANDARD_SECONDARY_BUTTON_BACKGROUND_COLOR,
+        width: 200,
+        height: 100,
+        roundedCornerRadius: 10,
+        backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
         text: "Yes",
-        textXOffset: 59,
-        textYOffset: 13,
+        textXOffset: 75,
+        textYOffset: 38,
         font: 1 /* GameFont.Roboto */,
-        fontSize: 20,
+        fontSize: 32,
         isDesktop: globalState.isDesktop
     });
     let noButton = getButton({
         x: 0,
         y: 0,
-        width: 150,
-        height: 40,
-        backgroundColor: STANDARD_SECONDARY_BUTTON_BACKGROUND_COLOR,
+        width: 200,
+        height: 100,
+        roundedCornerRadius: 10,
+        backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
         text: "No",
-        textXOffset: 62,
-        textYOffset: 13,
+        textXOffset: 79,
+        textYOffset: 38,
         font: 1 /* GameFont.Roboto */,
-        fontSize: 20,
+        fontSize: 32,
         isDesktop: globalState.isDesktop
     });
     let updateUI = function (displayProcessing) {
-        yesButton.setX(Math.floor(displayProcessing.getCanvasWidth() / 2) - 200);
-        yesButton.setY(displayProcessing.getCanvasHeight() - 430);
-        noButton.setX(Math.floor(displayProcessing.getCanvasWidth() / 2) + 50);
-        noButton.setY(displayProcessing.getCanvasHeight() - 430);
+        yesButton.setX(Math.floor(displayProcessing.getCanvasWidth() / 2) - 225);
+        yesButton.setY(displayProcessing.getCanvasHeight() - 450);
+        noButton.setX(Math.floor(displayProcessing.getCanvasWidth() / 2) + 25);
+        noButton.setY(displayProcessing.getCanvasHeight() - 450);
     };
     updateUI(displayProcessing);
     let getNextFrame = function ({ elapsedMicrosThisFrame, keyboardInput, mouseInput, previousKeyboardInput, previousMouseInput, displayProcessing, soundOutput, musicOutput, thisFrame }) {
@@ -71,10 +73,10 @@ let getResetDataConfirmationFrame = function ({ underlyingFrame, globalState, se
     };
     let render = function (displayOutput) {
         underlyingFrame.render(displayOutput);
-        displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), { r: 0, g: 0, b: 0, alpha: 175 }, true);
-        displayOutput.drawRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 300, displayOutput.getCanvasHeight() - 450, 600, 200, white, true);
-        displayOutput.drawRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 300, displayOutput.getCanvasHeight() - 450, 600, 200, black, false);
-        displayOutput.drawText(Math.floor(displayOutput.getCanvasWidth() / 2) - 290, displayOutput.getCanvasHeight() - 260, "Are you sure you want to reset your \n" + "progress?", 1 /* GameFont.Roboto */, 28, black);
+        displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), { r: 0, g: 0, b: 0, alpha: 110 }, true);
+        displayOutput.drawRoundedRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 275, displayOutput.getCanvasHeight() - 500, 550, 300, 10, { r: 240, g: 240, b: 240, alpha: 255 }, true);
+        displayOutput.drawRoundedRectangle(Math.floor(displayOutput.getCanvasWidth() / 2) - 275, displayOutput.getCanvasHeight() - 500, 550, 300, 10, black, false);
+        displayOutput.drawText(Math.floor(displayOutput.getCanvasWidth() / 2) - 245, displayOutput.getCanvasHeight() - 238, "Are you sure you want to reset your \n" + "progress?", 1 /* GameFont.Roboto */, 32, black);
         yesButton.render(displayOutput);
         noButton.render(displayOutput);
     };

@@ -22,6 +22,7 @@ let getYouWinFrame = function ({ underlyingFrame, globalState, sessionState, sou
 		y: 0,
 		width: 200,
 		height: 100,
+		roundedCornerRadius: 10,
 		backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
 		hoverColor: STANDARD_HOVER_COLOR,
 		clickColor: STANDARD_CLICK_COLOR,
@@ -77,19 +78,21 @@ let getYouWinFrame = function ({ underlyingFrame, globalState, sessionState, sou
 			{ r: 0, g: 0, b: 0, alpha: 110 },
 			true);
 
-		displayOutput.drawRectangle(
+		displayOutput.drawRoundedRectangle(
 			Math.floor(displayOutput.getCanvasWidth() / 2) - 300,
 			displayOutput.getCanvasHeight() - 600,
 			600,
 			500,
+			10,
 			white,
 			true);
 
-		displayOutput.drawRectangle(
+		displayOutput.drawRoundedRectangle(
 			Math.floor(displayOutput.getCanvasWidth() / 2) - 300,
 			displayOutput.getCanvasHeight() - 600,
 			600,
 			500,
+			10,
 			black,
 			false);
 

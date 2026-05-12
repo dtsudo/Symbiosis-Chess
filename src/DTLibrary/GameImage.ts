@@ -19,7 +19,14 @@ const enum GameImage {
 	BlackKnight,
 	BlackBishop,
 	BlackQueen,
-	BlackKing
+	BlackKing,
+	Konqi,
+	Katie,
+	Kiki,
+	Wilber,
+	Tux,
+	Stockfish,
+	SinglePlayer
 }
 
 let getImageNames = function (): GameImage[] {
@@ -43,7 +50,14 @@ let getImageNames = function (): GameImage[] {
 		GameImage.BlackKnight,
 		GameImage.BlackBishop,
 		GameImage.BlackQueen,
-		GameImage.BlackKing
+		GameImage.BlackKing,
+		GameImage.Konqi,
+		GameImage.Katie,
+		GameImage.Kiki,
+		GameImage.Wilber,
+		GameImage.Tux,
+		GameImage.Stockfish,
+		GameImage.SinglePlayer
 	];
 };
 	
@@ -69,6 +83,13 @@ let getFilename = function (image: GameImage): string {
 		case GameImage.BlackBishop: return "Cburnett/BlackBishop.png";
 		case GameImage.BlackQueen: return "Cburnett/BlackQueen.png";
 		case GameImage.BlackKing: return "Cburnett/BlackKing.png";
+		case GameImage.Konqi: return "Konqi/Mascot_konqi-app-game.png";
+		case GameImage.Katie: return "Katie/Mascot_konqi-app-dev-katie.png";
+		case GameImage.Kiki: return "Kiki/Kiki.png";
+		case GameImage.Wilber: return "Wilber/wilber-big.png";
+		case GameImage.Tux: return "Tux/tux_body_run-1.png";
+		case GameImage.Stockfish: return "Stockfish/icon_512x512.png";
+		case GameImage.SinglePlayer: return "Kenney/singleplayer_blue.png";
 	}
 };
 

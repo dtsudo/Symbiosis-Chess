@@ -53,6 +53,7 @@ let getGameFrameButtons = function ({ globalState, gameState, isLandscapeOrienta
 		y: 0,
 		width: 200,
 		height: 80,
+		roundedCornerRadius: 10,
 		backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
 		hoverColor: STANDARD_HOVER_COLOR,
 		clickColor: STANDARD_CLICK_COLOR,

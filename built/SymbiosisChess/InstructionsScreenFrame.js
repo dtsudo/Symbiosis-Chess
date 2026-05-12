@@ -18,6 +18,7 @@ let getInstructionsScreenFrame = function ({ globalState, sessionState, soundOut
         y: 0,
         width: 300,
         height: 100,
+        roundedCornerRadius: 10,
         backgroundColor: STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR,
         hoverColor: STANDARD_HOVER_COLOR,
         clickColor: STANDARD_CLICK_COLOR,
@@ -33,8 +34,9 @@ let getInstructionsScreenFrame = function ({ globalState, sessionState, soundOut
         continueButton.setY(displayProcessing.getCanvasHeight() - 590);
     };
     updateUI(displayProcessing);
-    let getNextFrame = function ({ keyboardInput, mouseInput, previousKeyboardInput, previousMouseInput, displayProcessing, soundOutput, musicOutput, thisFrame }) {
+    let getNextFrame = function ({ keyboardInput, mouseInput, previousKeyboardInput, previousMouseInput, displayProcessing, soundOutput, musicOutput, thisFrame, elapsedMicrosThisFrame }) {
         updateUI(displayProcessing);
+        globalState.background.processFrame({ elapsedMicrosThisFrame });
         volumePicker.processFrame({ mouseInput, previousMouseInput });
         soundOutput.setSoundVolume(volumePicker.getCurrentSoundVolume());
         musicOutput.setMusicVolume(volumePicker.getCurrentMusicVolume());
@@ -52,6 +54,7 @@ let getInstructionsScreenFrame = function ({ globalState, sessionState, soundOut
     };
     let render = function (displayOutput) {
         displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), STANDARD_BACKGROUND_COLOR, true);
+        globalState.background.render(displayOutput);
         displayOutput.drawText(Math.floor(displayOutput.getCanvasWidth() / 2) - 167, displayOutput.getCanvasHeight() - 100, "Instructions", 1 /* GameFont.Roboto */, 64, black);
         volumePicker.render(displayOutput);
         continueButton.render(displayOutput);

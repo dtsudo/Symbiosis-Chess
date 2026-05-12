@@ -3,13 +3,13 @@ let renderMusicCredits = function ({ displayOutput, width, height, buildType }) 
     let text;
     if (displayOutput.isLandscapeOrientation())
         text = "Music track authors: \n"
-            + "* Juhani Junkala \n"
+            + "* maou \n"
             + "\n"
             + "See the source code for more information (including licensing \n"
             + "details).";
     else
         text = "Music track authors: \n"
-            + "* Juhani Junkala \n"
+            + "* maou \n"
             + "\n"
             + "See the source code for more information \n"
             + "(including licensing details).";

@@ -4,7 +4,7 @@ const STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR = { r: 235, g: 235, b: 235, alpha
 const STANDARD_SECONDARY_BUTTON_BACKGROUND_COLOR = { r: 200, g: 200, b: 200, alpha: 255 };
 const STANDARD_HOVER_COLOR = { r: 250, g: 249, b: 200, alpha: 255 };
 const STANDARD_CLICK_COLOR = { r: 252, g: 251, b: 154, alpha: 255 };
-let getButton = function ({ x, y, width, height, backgroundColor, hoverColor, clickColor, text, textXOffset, textYOffset, font, fontSize, isDesktop }) {
+let getButton = function ({ x, y, width, height, roundedCornerRadius, backgroundColor, hoverColor, clickColor, text, textXOffset, textYOffset, font, fontSize, isDesktop }) {
     let previousMouseInput = null;
     let isHover = false;
     let isClicked = false;
@@ -41,8 +41,8 @@ let getButton = function ({ x, y, width, height, backgroundColor, hoverColor, cl
             color = hoverColor;
         if (isClicked)
             color = clickColor;
-        displayOutput.drawRectangle(x, y, width, height, color, true);
-        displayOutput.drawRectangle(x, y, width, height, black, false);
+        displayOutput.drawRoundedRectangle(x, y, width, height, roundedCornerRadius !== null && roundedCornerRadius !== void 0 ? roundedCornerRadius : 0, color, true);
+        displayOutput.drawRoundedRectangle(x, y, width, height, roundedCornerRadius !== null && roundedCornerRadius !== void 0 ? roundedCornerRadius : 0, black, false);
         displayOutput.drawText(x + textXOffset, y + height - textYOffset, text, font, fontSize, black);
     };
     return {
