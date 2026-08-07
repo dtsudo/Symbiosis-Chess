@@ -23,7 +23,7 @@ let getCanvasDisplayRectangle = function ({ getCurrentCanvasHeight, canvas, canv
 			fill);
 	};
 
-	let drawRoundedRectangle = function (x: number, y: number, width: number, height: number, radius: number, color: DTColor, fill: boolean) {
+	let drawRoundedRectangle = function (x: number, y: number, width: number, height: number, radius: number | { topLeftRadius: number, topRightRadius: number, bottomLeftRadius: number, bottomRightRadius: number }, color: DTColor, fill: boolean) {
 
 		if (context === null) {
 			context = canvas.getContext("2d", { alpha: false })!;

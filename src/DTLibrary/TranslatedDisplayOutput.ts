@@ -11,7 +11,7 @@ let getTranslatedDisplayOutput = function (displayOutput: IDisplayOutput, xOffse
 		displayOutput.drawRectangle(x + xOffsetInPixels, y + yOffsetInPixels, width, height, color, fill);
 	};
 
-	let drawRoundedRectangle = function (x: number, y: number, width: number, height: number, radius: number, color: DTColor, fill: boolean): void {
+	let drawRoundedRectangle = function (x: number, y: number, width: number, height: number, radius: number | { topLeftRadius: number, topRightRadius: number, bottomLeftRadius: number, bottomRightRadius: number }, color: DTColor, fill: boolean): void {
 		displayOutput.drawRoundedRectangle(x + xOffsetInPixels, y + yOffsetInPixels, width, height, radius, color, fill);
 	};
 

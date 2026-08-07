@@ -4,8 +4,9 @@ import { DTColor } from "./DTColor.js";
 import { GameFont } from "./GameFont.js";
 
 type IOffscreenCanvasImage = {
+	clearCanvas: () => void,
 	drawRectangle: (x: number, y: number, width: number, height: number, color: DTColor, fill: boolean) => void,
-	drawRoundedRectangle: (x: number, y: number, width: number, height: number, radius: number, color: DTColor, fill: boolean) => void,
+	drawRoundedRectangle: (x: number, y: number, width: number, height: number, radius: number | { topLeftRadius: number, topRightRadius: number, bottomLeftRadius: number, bottomRightRadius: number }, color: DTColor, fill: boolean) => void,
 	drawImageRotatedClockwise: (
 		image: GameImage,
 		imageX: number,

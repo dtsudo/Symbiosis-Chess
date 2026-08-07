@@ -31,7 +31,8 @@ let getGameFrame = function ({ globalState, sessionState, soundOutput, musicOutp
     let chessboardAvatars_xOffset = 0;
     let chessboardAvatars_yOffset = 0;
     let chessboardUI = getChessboardUI({ boardState: sessionState.gameState.boardState, widthInPixels: CHESSBOARD_UI_WIDTH_IN_PIXELS });
-    let gameFrameButtons = getGameFrameButtons({ globalState: globalState, gameState: sessionState.gameState, isLandscapeOrientation: displayProcessing.isLandscapeOrientation() });
+    let chessboardUIOffscreenCanvas = null;
+    let gameFrameButtons = getGameFrameButtons({ globalState: globalState, gameState: sessionState.gameState, isLandscapeOrientation: displayProcessing.isLandscapeOrientation(), displayProcessing });
     let opponentAI = getOpponentAI({ globalState });
     let allyAI = getAllyAI({ globalState });
     let boardPositionInfoResults = {};
@@ -201,6 +202,23 @@ let getGameFrame = function ({ globalState, sessionState, soundOutput, musicOutp
             chessboardUI.updateBoardState({ boardState: moveHistoryDisplayResult.selectedBoardState });
         else
             chessboardUI.updateBoardState({ boardState: sessionState.gameState.boardState });
+        if (chessboardUIOffscreenCanvas === null)
+            chessboardUIOffscreenCanvas = displayProcessing.getOffscreenCanvasImage({ width: CHESSBOARD_UI_WIDTH_IN_PIXELS + 20, height: CHESSBOARD_UI_WIDTH_IN_PIXELS + 20 });
+        chessboardUIOffscreenCanvas.clearCanvas();
+        chessboardUI.render({
+            drawRectangle: function (x, y, width, height, color, fill) {
+                if (chessboardUIOffscreenCanvas !== null)
+                    chessboardUIOffscreenCanvas.drawRectangle(x + 10, y + 10, width, height, color, fill);
+            },
+            drawText: function (x, y, text, font, fontSize, color) {
+                if (chessboardUIOffscreenCanvas !== null)
+                    chessboardUIOffscreenCanvas.drawText(x + 10, y + 10, text, font, fontSize, color);
+            },
+            drawImageRotatedClockwise: function (image, imageX, imageY, imageWidth, imageHeight, x, y, degreesScaled, scalingFactorScaled, additionalOptions) {
+                if (chessboardUIOffscreenCanvas !== null)
+                    chessboardUIOffscreenCanvas.drawImageRotatedClockwise(image, imageX, imageY, imageWidth, imageHeight, x + 10, y + 10, degreesScaled, scalingFactorScaled, additionalOptions);
+            }
+        });
         if (gameFrameButtonsResult.clickedResignButton) {
             return getResignConfirmationFrame({ globalState, sessionState, displayProcessing, underlyingFrame: thisFrame });
         }
@@ -223,7 +241,10 @@ let getGameFrame = function ({ globalState, sessionState, soundOutput, musicOutp
         displayOutput.drawRectangle(0, 0, displayOutput.getCanvasWidth(), displayOutput.getCanvasHeight(), STANDARD_BACKGROUND_COLOR, true);
         if (shouldRenderChessboardAvatars)
             chessboardAvatars.render(getTranslatedDisplayOutput(displayOutput, chessboardAvatars_xOffset, chessboardAvatars_yOffset));
-        chessboardUI.render(getTranslatedDisplayOutput(displayOutput, chessboardUI_xOffset, chessboardUI_yOffset));
+        if (chessboardUIOffscreenCanvas !== null)
+            displayOutput.drawOffscreenCanvasImageRotatedClockwise(chessboardUIOffscreenCanvas, 0, 0, chessboardUIOffscreenCanvas.getWidth(), chessboardUIOffscreenCanvas.getHeight(), chessboardUI_xOffset - 10, chessboardUI_yOffset - 10, 0, 128, null);
+        else
+            chessboardUI.render(getTranslatedDisplayOutput(displayOutput, chessboardUI_xOffset, chessboardUI_yOffset));
         gameFrameButtons.render(getTranslatedDisplayOutput(displayOutput, gameFrameButtons_xOffset, gameFrameButtons_yOffset));
         moveHistoryDisplay.render(getTranslatedDisplayOutput(displayOutput, moveHistory_xOffset, moveHistory_yOffset));
         let numPreviousMoves = sessionState.gameState.previousMoves.length;

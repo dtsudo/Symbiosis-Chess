@@ -7,15 +7,15 @@ import { getBackground } from "./Background.js";
 import { GlobalState } from "./GlobalState.js";
 import { getInitialLoadingScreenFrame } from "./InitialLoadingScreenFrame.js";
 import { getSaveAndLoadData } from "./SaveAndLoadData.js";
-import { migrateAllDataFromOlderVersionsToV1_02IfNeeded } from "./SavedDataMigration_ToV1_02.js";
+import { migrateAllDataFromOlderVersionsToV1_03IfNeeded } from "./SavedDataMigration_ToV1_03.js";
 import { getStockfishWrapper } from "./StockfishWrapper.js";
 
 let getFirstFrame = function ({ buildType, isDesktop, debugMode, browserLocalStorage, stockfishLocation }: { buildType: BuildType, isDesktop: boolean, debugMode: boolean, browserLocalStorage: BrowserLocalStorage, stockfishLocation: string }): IFrame {
 
 	let versionInfo: Version = getCurrentVersion();
 
-	if (versionInfo.version === "1.02") {
-		migrateAllDataFromOlderVersionsToV1_02IfNeeded({ browserLocalStorage });
+	if (versionInfo.version === "1.03") {
+		migrateAllDataFromOlderVersionsToV1_03IfNeeded({ browserLocalStorage });
 	} else {
 		throw new Error("Unrecognized version");
 	}

@@ -26,7 +26,8 @@ let getImageNames = function () {
         23 /* GameImage.Wilber */,
         24 /* GameImage.Tux */,
         25 /* GameImage.Stockfish */,
-        26 /* GameImage.SinglePlayer */
+        26 /* GameImage.SinglePlayer */,
+        27 /* GameImage.QuestionMark */
     ];
 };
 let getFilename = function (image) {
@@ -58,6 +59,7 @@ let getFilename = function (image) {
         case 24 /* GameImage.Tux */: return "Tux/tux_body_run-1.png";
         case 25 /* GameImage.Stockfish */: return "Stockfish/icon_512x512.png";
         case 26 /* GameImage.SinglePlayer */: return "Kenney/singleplayer_blue.png";
+        case 27 /* GameImage.QuestionMark */: return "Kenney/question.png";
     }
 };
 export { getImageNames, getFilename };

@@ -100,7 +100,7 @@ let getDisplay = function ({ getCurrentCanvasWidth, getCurrentCanvasHeight, imag
 			offscreenCanvas.drawRectangle(x, y, width, height, color, fill);
 		};
 
-		let drawRoundedRectangle = function (x: number, y: number, width: number, height: number, radius: number, color: DTColor, fill: boolean) {
+		let drawRoundedRectangle = function (x: number, y: number, width: number, height: number, radius: number | { topLeftRadius: number, topRightRadius: number, bottomLeftRadius: number, bottomRightRadius: number }, color: DTColor, fill: boolean) {
 			offscreenCanvas.drawRoundedRectangle(x, y, width, height, radius, color, fill);
 		};
 

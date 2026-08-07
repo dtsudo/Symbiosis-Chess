@@ -23,7 +23,11 @@ let getOffscreenCanvasImage_Helper = function ({ width, height, canvasScalingFac
     let getOffscreenCanvas = function () {
         return offscreenCanvas;
     };
+    let clearCanvas = function () {
+        offscreenCanvasContext.clearRect(0, 0, width, height);
+    };
     return {
+        clearCanvas,
         drawRectangle,
         drawRoundedRectangle,
         drawImageRotatedClockwise,

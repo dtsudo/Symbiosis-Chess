@@ -36,4 +36,4 @@ let migrateAllDataFromOlderVersionsToV1_02IfNeeded = function ({ browserLocalSto
 	migrateSoundAndMusicVolumeDataFromOlderVersionsToV1_02IfNeeded({ browserLocalStorage });
 };
 
-export { migrateAllDataFromOlderVersionsToV1_02IfNeeded };
+export { migrateAllDataFromOlderVersionsToV1_02IfNeeded, migrateSessionStateDataFromOlderVersionsToV1_02IfNeeded, migrateSoundAndMusicVolumeDataFromOlderVersionsToV1_02IfNeeded };

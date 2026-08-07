@@ -46,7 +46,7 @@ let getOffscreenCanvasImage_Helper = function ({
 			fill);
 	};
 	
-	let drawRoundedRectangle = function(x: number, y: number, w: number, h: number, radius: number, color: DTColor, fill: boolean) {
+	let drawRoundedRectangle = function(x: number, y: number, w: number, h: number, radius: number | { topLeftRadius: number, topRightRadius: number, bottomLeftRadius: number, bottomRightRadius: number }, color: DTColor, fill: boolean) {
 		drawRoundedRectangle_Helper(
 			offscreenCanvasContext,
 			height,
@@ -132,8 +132,13 @@ let getOffscreenCanvasImage_Helper = function ({
 	let getOffscreenCanvas = function (): OffscreenCanvas {
 		return offscreenCanvas;
 	};
+	
+	let clearCanvas = function () {
+		offscreenCanvasContext.clearRect(0, 0, width, height);
+	};
 
 	return {
+		clearCanvas,
 		drawRectangle,
 		drawRoundedRectangle,
 		drawImageRotatedClockwise,

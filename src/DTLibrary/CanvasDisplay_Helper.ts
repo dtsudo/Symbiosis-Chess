@@ -39,7 +39,7 @@ let drawRoundedRectangle_Helper = function (
 		y: number,
 		width: number,
 		height: number,
-		radius: number,
+		radius: number | { topLeftRadius: number, topRightRadius: number, bottomLeftRadius: number, bottomRightRadius: number },
 		color: DTColor,
 		fill: boolean) {
 
@@ -54,7 +54,7 @@ let drawRoundedRectangle_Helper = function (
 	context.strokeStyle = "rgba(" + red.toString() + ", " + green.toString() + ", " + blue.toString() + ", " + (alpha / 255).toString() + ")";
 
 	context.beginPath();
-	context.roundRect(x, y, width, height, radius);
+	context.roundRect(x, y, width, height, (typeof radius) === "number" ? radius : [ radius.topLeftRadius, radius.topRightRadius, radius.bottomRightRadius, radius.bottomLeftRadius ]);
 
 	if (fill)
 		context.fill();

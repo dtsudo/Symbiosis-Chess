@@ -16,21 +16,21 @@ let getTooltipFrame = function ({ tooltipType, isStartOfGame, gameFrame, globalS
             break;
         case 1 /* TooltipType.GetEval */:
             sessionState.hasDisplayedGetEvalTooltip = true;
-            title = "Get evaluation";
+            title = "Evaluation";
             description = "Get Stockfish's analysis of the current board \n" + "position.";
-            titleXOffset = 155;
+            titleXOffset = 127;
             break;
         case 2 /* TooltipType.GetPieceToMove */:
             sessionState.hasDisplayedGetPieceToMoveTooltip = true;
-            title = "Get piece to move";
+            title = "Handbrain";
             description = "Reveals which piece you should move.";
-            titleXOffset = 181;
+            titleXOffset = 126;
             break;
         case 3 /* TooltipType.GetOpponentResponse */:
             sessionState.hasDisplayedGetOpponentResponseTooltip = true;
-            title = "Get opponent's response";
+            title = "Divination";
             description = "Reveals your opponent's next move in the \n" + "principal variation.";
-            titleXOffset = 230;
+            titleXOffset = 124;
             break;
         case 4 /* TooltipType.DoublePower */:
             sessionState.hasDisplayedDoublePowerTooltip = true;

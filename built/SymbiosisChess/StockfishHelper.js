@@ -20,7 +20,10 @@ let getStockfishHelper = function ({ stockfishLocation, stockfishElo }) {
     };
     chessEngine.addEventListener("message", function (e) {
         let message = e.data.trim();
-        if (message.startsWith("info depth") && message.indexOf("lowerbound") === -1 && message.indexOf("upperbound") === -1) {
+        if (message.startsWith("info depth")
+            && message.indexOf("lowerbound") === -1
+            && message.indexOf("upperbound") === -1
+            && (message.indexOf("cp") >= 0 || message.indexOf("mate") >= 0)) {
             if (commands.length === 0)
                 throw new Error("Expected commands to not be empty");
             let commandType = commands[0].commandType;

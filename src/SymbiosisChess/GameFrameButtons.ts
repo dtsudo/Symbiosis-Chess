@@ -1,7 +1,7 @@
 
 import { GameFont } from "../DTLibrary/GameFont.js";
 import { GameSound } from "../DTLibrary/GameSound.js";
-import { IDisplayOutput } from "../DTLibrary/IDisplay.js";
+import { IDisplayOutput, IDisplayProcessing } from "../DTLibrary/IDisplay.js";
 import { IMouse } from "../DTLibrary/IMouse.js";
 import { ISoundOutput } from "../DTLibrary/ISoundOutput.js";
 import { Button, getButton, STANDARD_CLICK_COLOR, STANDARD_HOVER_COLOR, STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR } from "./Button.js";
@@ -9,42 +9,47 @@ import { GameState, processAskStockfishPower, processGetEvalPower, processGetOpp
 import { GlobalState } from "./GlobalState.js";
 import { TooltipType } from "./TooltipFrame.js";
 import { getUsePowerButton } from "./UsePowerButton.js";
+import { getAskStockfishPowerButtonIcon, getGetBestOpponentResponseButtonIcon, getGetEvalButtonIcon, getGetPieceToMoveButtonIcon } from "./GameFrameButtonIcons.js";
 
-let getGameFrameButtons = function ({ globalState, gameState, isLandscapeOrientation }: { globalState: GlobalState, gameState: GameState, isLandscapeOrientation: boolean }) {
-
+let getGameFrameButtons = function ({ globalState, gameState, isLandscapeOrientation, displayProcessing }: { globalState: GlobalState, gameState: GameState, isLandscapeOrientation: boolean, displayProcessing: IDisplayProcessing }) {
+	
 	let askStockfishPowerButton = getUsePowerButton({
 		x: 0,
 		y: 0,
-		text: "Ask Stockfish",
-		textXOffset: 12,
-		textYOffset: 35,
+		text: "",
+		textXOffset: 0,
+		textYOffset: 0,
+		buttonIcon: getAskStockfishPowerButtonIcon({ displayProcessing }),
 		isDesktop: globalState.isDesktop
 	});
 
 	let getEvalButton = getUsePowerButton({
 		x: 0,
 		y: 0,
-		text: "Get evaluation",
-		textXOffset: 9,
-		textYOffset: 35,
+		text: "",
+		textXOffset: 0,
+		textYOffset: 0,
+		buttonIcon: getGetEvalButtonIcon({ displayProcessing }),
 		isDesktop: globalState.isDesktop
 	});
 
 	let getPieceToMoveButton = getUsePowerButton({
 		x: 0,
 		y: 0,
-		text: "Get piece" + "\n" + "to move",
-		textXOffset: 26,
-		textYOffset: 27,
+		text: "",
+		textXOffset: 0,
+		textYOffset: 0,
+		buttonIcon: getGetPieceToMoveButtonIcon({ displayProcessing }),
 		isDesktop: globalState.isDesktop
 	});
 
 	let getBestOpponentResponseButton = getUsePowerButton({
 		x: 0,
 		y: 0,
-		text: "Get opponent's" + "\n" + "response",
-		textXOffset: 6,
-		textYOffset: 27,
+		text: "",
+		textXOffset: 0,
+		textYOffset: 0,
+		buttonIcon: getGetBestOpponentResponseButtonIcon({ displayProcessing }),
 		isDesktop: globalState.isDesktop
 	});
 
@@ -183,16 +188,16 @@ let getGameFrameButtons = function ({ globalState, gameState, isLandscapeOrienta
 
 	let render = function (displayOutput: IDisplayOutput) {
 		if (gameState.boardState.numAskStockfishPower > 0)
-			askStockfishPowerButton.render(displayOutput);
+			askStockfishPowerButton.render(displayOutput, gameState.boardState.numAskStockfishPower);
 		
 		if (gameState.boardState.numGetEvalPower > 0)
-			getEvalButton.render(displayOutput);
+			getEvalButton.render(displayOutput, gameState.boardState.numGetEvalPower);
 
 		if (gameState.boardState.numGetPieceToMovePower > 0)
-			getPieceToMoveButton.render(displayOutput);
+			getPieceToMoveButton.render(displayOutput, gameState.boardState.numGetPieceToMovePower);
 
 		if (gameState.boardState.numGetOpponentResponsePower > 0)
-			getBestOpponentResponseButton.render(displayOutput);
+			getBestOpponentResponseButton.render(displayOutput, gameState.boardState.numGetOpponentResponsePower);
 
 		if (!gameState.isGameCompleted)
 			resignButton.render(displayOutput);

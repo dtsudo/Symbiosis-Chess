@@ -19,7 +19,7 @@ type IDisplayProcessing = {
 
 type IDisplayOutput = {
 	drawRectangle: (x: number, y: number, width: number, height: number, color: DTColor, fill: boolean) => void,
-	drawRoundedRectangle: (x: number, y: number, width: number, height: number, radius: number, color: DTColor, fill: boolean) => void,
+	drawRoundedRectangle: (x: number, y: number, width: number, height: number, radius: number | { topLeftRadius: number, topRightRadius: number, bottomLeftRadius: number, bottomRightRadius: number }, color: DTColor, fill: boolean) => void,
 	drawText: (x: number, y: number, text: string, font: GameFont, fontSize: number, color: DTColor) => void,
 	tryDrawText: (x: number, y: number, text: string, font: GameFont, fontSize: number, color: DTColor) => void,
 	drawImage: (image: GameImage, x: number, y: number) => void,

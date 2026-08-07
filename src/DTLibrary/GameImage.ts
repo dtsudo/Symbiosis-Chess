@@ -26,7 +26,8 @@ const enum GameImage {
 	Wilber,
 	Tux,
 	Stockfish,
-	SinglePlayer
+	SinglePlayer,
+	QuestionMark
 }
 
 let getImageNames = function (): GameImage[] {
@@ -57,7 +58,8 @@ let getImageNames = function (): GameImage[] {
 		GameImage.Wilber,
 		GameImage.Tux,
 		GameImage.Stockfish,
-		GameImage.SinglePlayer
+		GameImage.SinglePlayer,
+		GameImage.QuestionMark
 	];
 };
 	
@@ -90,6 +92,7 @@ let getFilename = function (image: GameImage): string {
 		case GameImage.Tux: return "Tux/tux_body_run-1.png";
 		case GameImage.Stockfish: return "Stockfish/icon_512x512.png";
 		case GameImage.SinglePlayer: return "Kenney/singleplayer_blue.png";
+		case GameImage.QuestionMark: return "Kenney/question.png";
 	}
 };
 

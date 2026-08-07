@@ -21,7 +21,7 @@ let drawRoundedRectangle_Helper = function (context, canvasHeight, x, y, width, 
     context.fillStyle = "rgba(" + red.toString() + ", " + green.toString() + ", " + blue.toString() + ", " + (alpha / 255).toString() + ")";
     context.strokeStyle = "rgba(" + red.toString() + ", " + green.toString() + ", " + blue.toString() + ", " + (alpha / 255).toString() + ")";
     context.beginPath();
-    context.roundRect(x, y, width, height, radius);
+    context.roundRect(x, y, width, height, (typeof radius) === "number" ? radius : [radius.topLeftRadius, radius.topRightRadius, radius.bottomRightRadius, radius.bottomLeftRadius]);
     if (fill)
         context.fill();
     else

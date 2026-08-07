@@ -16,6 +16,25 @@ const enum PieceType {
 	BlackKing
 }
 
+let isWhite = function (pieceType: PieceType): boolean {
+	switch (pieceType) {
+		case PieceType.WhitePawn: 
+		case PieceType.WhiteKnight: 
+		case PieceType.WhiteBishop: 
+		case PieceType.WhiteRook: 
+		case PieceType.WhiteQueen: 
+		case PieceType.WhiteKing: 
+			return true;
+		case PieceType.BlackPawn: 
+		case PieceType.BlackKnight: 
+		case PieceType.BlackBishop: 
+		case PieceType.BlackRook: 
+		case PieceType.BlackQueen: 
+		case PieceType.BlackKing:
+			return false;
+	}
+};
+
 let getPieceTypeIdFromPieceType = function (pieceType: PieceType): number {
 	switch (pieceType) {
 		case PieceType.WhitePawn: return 1;
@@ -68,4 +87,4 @@ let mapPieceTypeToGameImage = function (pieceType: PieceType): GameImage {
 	}
 };
 
-export { PieceType, getPieceTypeIdFromPieceType, getPieceTypeFromPieceTypeId, mapPieceTypeToGameImage };
+export { PieceType, getPieceTypeIdFromPieceType, getPieceTypeFromPieceTypeId, mapPieceTypeToGameImage, isWhite };

@@ -1,3 +1,21 @@
+let isWhite = function (pieceType) {
+    switch (pieceType) {
+        case 0 /* PieceType.WhitePawn */:
+        case 1 /* PieceType.WhiteKnight */:
+        case 2 /* PieceType.WhiteBishop */:
+        case 3 /* PieceType.WhiteRook */:
+        case 4 /* PieceType.WhiteQueen */:
+        case 5 /* PieceType.WhiteKing */:
+            return true;
+        case 6 /* PieceType.BlackPawn */:
+        case 7 /* PieceType.BlackKnight */:
+        case 8 /* PieceType.BlackBishop */:
+        case 9 /* PieceType.BlackRook */:
+        case 10 /* PieceType.BlackQueen */:
+        case 11 /* PieceType.BlackKing */:
+            return false;
+    }
+};
 let getPieceTypeIdFromPieceType = function (pieceType) {
     switch (pieceType) {
         case 0 /* PieceType.WhitePawn */: return 1;
@@ -47,4 +65,4 @@ let mapPieceTypeToGameImage = function (pieceType) {
         case 11 /* PieceType.BlackKing */: return 19 /* GameImage.BlackKing */;
     }
 };
-export { getPieceTypeIdFromPieceType, getPieceTypeFromPieceTypeId, mapPieceTypeToGameImage };
+export { getPieceTypeIdFromPieceType, getPieceTypeFromPieceTypeId, mapPieceTypeToGameImage, isWhite };

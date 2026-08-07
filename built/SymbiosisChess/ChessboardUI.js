@@ -1,7 +1,7 @@
 import { Chess } from "../ChessJs/chess.js";
 import { black, white } from "../DTLibrary/DTColor.js";
 import { convertChessJsMoveToMoveInfo } from "./MoveInfo.js";
-import { mapPieceTypeToGameImage } from "./PieceType.js";
+import { isWhite, mapPieceTypeToGameImage } from "./PieceType.js";
 let getChessboardUI = function ({ boardState, widthInPixels }) {
     let mouseDownI = null;
     let mouseDownJ = null;
@@ -9,6 +9,8 @@ let getChessboardUI = function ({ boardState, widthInPixels }) {
     let selectedJ = null;
     let promotionPanel = null;
     let promotionPanelMouseDown = null;
+    let mouseX = 0;
+    let mouseY = 0;
     let mapColumnToLetter = function (i) {
         switch (i) {
             case 0: return "a";
@@ -19,7 +21,7 @@ let getChessboardUI = function ({ boardState, widthInPixels }) {
             case 5: return "f";
             case 6: return "g";
             case 7: return "h";
-            default: throw new Error("Unrecognized column");
+            default: throw new Error("Unrecognized column (" + i + ")");
         }
     };
     let updateBoardState = function (input) {
@@ -93,8 +95,8 @@ let getChessboardUI = function ({ boardState, widthInPixels }) {
         let promotionPanelInfo = promotionPanel !== null
             ? getPromotionPanelInfo()
             : null;
-        let mouseX = mouseInput.getX();
-        let mouseY = mouseInput.getY();
+        mouseX = mouseInput.getX();
+        mouseY = mouseInput.getY();
         let widthOfChessSquare = getWidthOfChessSquare();
         let isMouseOverPromotionPanel = promotionPanelInfo !== null
             && promotionPanelInfo.promotionPanelStartX <= mouseX
@@ -122,6 +124,13 @@ let getChessboardUI = function ({ boardState, widthInPixels }) {
                     mouseDownJ = mapDisplayCoordinateToBoardCoordinate(j);
                     promotionPanel = null;
                     promotionPanelMouseDown = null;
+                    if (selectedI !== mouseDownI || selectedJ !== mouseDownJ) {
+                        let mouseDownPiece = boardState.board[mouseDownI][mouseDownJ].pieceType;
+                        if (mouseDownPiece !== null && (isWhite(mouseDownPiece) && boardState.isPlayerWhite || !isWhite(mouseDownPiece) && !boardState.isPlayerWhite)) {
+                            selectedI = null;
+                            selectedJ = null;
+                        }
+                    }
                 }
             }
         }
@@ -228,6 +237,53 @@ let getChessboardUI = function ({ boardState, widthInPixels }) {
                         promotionPanelMouseDown = null;
                     }
                 }
+                else if (mouseDownI !== null && isPlayerMove && 0 <= i && i < 8 && 0 <= j && j < 8) {
+                    let chess = new Chess(boardState.fen);
+                    let moves = chess.moves({ verbose: true });
+                    let from = mapColumnToLetter(mouseDownI) + (mouseDownJ + 1);
+                    let to = mapColumnToLetter(i) + (j + 1);
+                    let move = moves.find((move) => move.from === from && move.to === to);
+                    if (move) {
+                        if (move.promotion) {
+                            selectedI = mouseDownI;
+                            selectedJ = mouseDownJ;
+                            mouseDownI = null;
+                            mouseDownJ = null;
+                            promotionPanelMouseDown = null;
+                            promotionPanel = {
+                                promotionSquareI: i,
+                                promotionSquareJ: j,
+                                x: mouseX,
+                                y: mouseY,
+                                isLeftAligned: true
+                            };
+                        }
+                        else {
+                            let moveInfo = {
+                                originSquareI: mouseDownI,
+                                originSquareJ: mouseDownJ,
+                                destinationSquareI: i,
+                                destinationSquareJ: j,
+                                promotion: null
+                            };
+                            mouseDownI = null;
+                            mouseDownJ = null;
+                            selectedI = null;
+                            selectedJ = null;
+                            promotionPanel = null;
+                            promotionPanelMouseDown = null;
+                            return moveInfo;
+                        }
+                    }
+                    else {
+                        mouseDownI = null;
+                        mouseDownJ = null;
+                        selectedI = null;
+                        selectedJ = null;
+                        promotionPanel = null;
+                        promotionPanelMouseDown = null;
+                    }
+                }
                 else {
                     mouseDownI = null;
                     mouseDownJ = null;
@@ -254,6 +310,13 @@ let getChessboardUI = function ({ boardState, widthInPixels }) {
                     let gameImage = mapPieceTypeToGameImage(pieceType);
                     displayOutput.drawImageRotatedClockwise(gameImage, 0, 0, 500, 500, i * widthOfChessSquare, j * widthOfChessSquare, 0, Math.floor(128 * widthOfChessSquare / 500), null);
                 }
+            }
+        }
+        if (mouseDownI !== null && mouseDownJ !== null) {
+            let piece = boardState.board[mouseDownI][mouseDownJ].pieceType;
+            if (piece !== null && (isWhite(piece) && boardState.isPlayerWhite || !isWhite(piece) && !boardState.isPlayerWhite)) {
+                let gameImage = mapPieceTypeToGameImage(piece);
+                displayOutput.drawImageRotatedClockwise(gameImage, 0, 0, 500, 500, mouseX - Math.floor(widthOfChessSquare / 2), mouseY - Math.floor(widthOfChessSquare / 2), 0, Math.floor(128 * widthOfChessSquare / 500), null);
             }
         }
         for (let i = 0; i < 8; i++) {

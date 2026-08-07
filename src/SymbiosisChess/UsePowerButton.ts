@@ -5,6 +5,8 @@ import { getSnapshot as getMouseSnapshot } from "../DTLibrary/CopiedMouse.js";
 import { STANDARD_CLICK_COLOR, STANDARD_HOVER_COLOR, STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR } from "./Button.js";
 import { black, DTColor } from "../DTLibrary/DTColor.js";
 import { GameFont } from "../DTLibrary/GameFont.js";
+import { IOffscreenCanvasImage } from "../DTLibrary/IOffscreenCanvasImage.js";
+import { GameImage } from "../DTLibrary/GameImage.js";
 
 let getUsePowerButton = function ({
 			x,
@@ -12,6 +14,7 @@ let getUsePowerButton = function ({
 			text,
 			textXOffset,
 			textYOffset,
+			buttonIcon,
 			isDesktop
 		}: {
 			x: number,
@@ -19,6 +22,7 @@ let getUsePowerButton = function ({
 			text: string,
 			textXOffset: number,
 			textYOffset: number,
+			buttonIcon: IOffscreenCanvasImage,
 			isDesktop: boolean
 		}) {
 
@@ -98,7 +102,7 @@ let getUsePowerButton = function ({
 		};
 	};
 
-	let render = function (displayOutput: IDisplayOutput) {
+	let render = function (displayOutput: IDisplayOutput, numPower: number) {
 
 		let color: DTColor = STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR;
 		if (isHoverOverMainButton && isDesktop)
@@ -106,22 +110,40 @@ let getUsePowerButton = function ({
 		if (isClickedMainButton)
 			color = STANDARD_CLICK_COLOR;
 
-		displayOutput.drawRectangle(
+		let drawBorder = isHoverOverMainButton && isDesktop || isClickedMainButton || isHoverOverTooltipButton && isDesktop || isClickedTooltipButton; 
+		
+		if (drawBorder)
+			displayOutput.drawRoundedRectangle(
+				x,
+				y,
+				width1,
+				height,
+				{ topLeftRadius: 10, topRightRadius: 0, bottomLeftRadius: 10, bottomRightRadius: 0 },
+				color,
+				true);
+
+		displayOutput.drawOffscreenCanvasImageRotatedClockwise(
+			buttonIcon,
+			0,
+			0,
+			buttonIcon.getWidth(),
+			buttonIcon.getHeight(),
 			x,
 			y,
-			width1,
-			height,
-			color,
-			true);
-
-		displayOutput.drawRectangle(
-			x,
-			y,
-			width1,
-			height,
-			black,
-			false);
-
+			0,
+			128,
+			null);
+		
+		if (drawBorder)
+			displayOutput.drawRoundedRectangle(
+				x,
+				y,
+				width1,
+				height,
+				{ topLeftRadius: 10, topRightRadius: 0, bottomLeftRadius: 10, bottomRightRadius: 0 },
+				black,
+				false);
+		
 		displayOutput.drawText(
 			x + textXOffset,
 			y + height - textYOffset,
@@ -129,6 +151,15 @@ let getUsePowerButton = function ({
 			GameFont.Roboto,
 			16,
 			black);
+		
+		if (numPower > 1)
+			displayOutput.drawText(
+				x + 100,
+				y + 14,
+				"x" + numPower,
+				GameFont.Roboto,
+				16,
+				black);
 
 		color = STANDARD_PRIMARY_BUTTON_BACKGROUND_COLOR;
 		if ((isHoverOverMainButton || isHoverOverTooltipButton) && isDesktop)
@@ -136,29 +167,37 @@ let getUsePowerButton = function ({
 		if (isClickedMainButton || isClickedTooltipButton)
 			color = STANDARD_CLICK_COLOR;
 
-		displayOutput.drawRectangle(
-			x + width1,
-			y,
-			width2,
-			height,
-			color,
-			true);
+		if (drawBorder) {
+			displayOutput.drawRoundedRectangle(
+				x + width1,
+				y,
+				width2,
+				height,
+				{ topLeftRadius: 0, topRightRadius: 10, bottomLeftRadius: 0, bottomRightRadius: 10 },
+				color,
+				true);
 
-		displayOutput.drawRectangle(
-			x + width1,
-			y,
-			width2,
-			height,
-			black,
-			false);
+			displayOutput.drawRoundedRectangle(
+				x + width1,
+				y,
+				width2,
+				height,
+				{ topLeftRadius: 0, topRightRadius: 10, bottomLeftRadius: 0, bottomRightRadius: 10 },
+				black,
+				false);
+		}
 
-		displayOutput.drawText(
-			x + width1 + 30,
-			y + height - 25,
-			"?",
-			GameFont.Roboto,
-			42,
-			black);
+		displayOutput.drawImageRotatedClockwise(
+			GameImage.QuestionMark,
+			0,
+			0,
+			displayOutput.getWidth(GameImage.QuestionMark),
+			displayOutput.getHeight(GameImage.QuestionMark),
+			x + width1 + 15,
+			y + 17,
+			0,
+			64,
+			{ alphaTimes100: 35 });
 	};
 
 	return {
