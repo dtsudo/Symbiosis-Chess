@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Symbiosis Chess
+Exec=
+Type=Application
+Icon=io.github.dtsudo.SymbiosisChess
+Categories=Game;StrategyGame;
+X-KDE-FormFactor=desktop;handset;

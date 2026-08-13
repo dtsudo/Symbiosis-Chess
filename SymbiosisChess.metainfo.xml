@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 dtsudo -->
+<component type="desktop-application">
+	<id>io.github.dtsudo.SymbiosisChess</id>
+	<metadata_license>CC0-1.0</metadata_license>
+	<project_license>GPL-3.0-only</project_license>
+	<content_rating type="oars-1.1" />
+	<name>Symbiosis Chess</name>
+	<summary>Partner with Stockfish</summary>
+	<launchable type="desktop-id">io.github.dtsudo.SymbiosisChess.desktop</launchable>
+	<description>
+		<p>Stockfish plays every other move for you. Use its strength to defeat your opponents!</p>
+	</description>
+	<branding>
+		<color type="primary" scheme_preference="light">#fabc5f</color>
+		<color type="primary" scheme_preference="dark">#593807</color>
+	</branding>
+	<developer_name>dtsudo</developer_name>
+	<url type="homepage">https://github.com/dtsudo/Symbiosis-Chess</url>
+	<url type="bugtracker">https://github.com/dtsudo/Symbiosis-Chess/issues</url>
+	<categories>
+		<category>Game</category>
+		<category>StrategyGame</category>
+	</categories>
+	<requires>
+		<display_length compare="ge" side="shortest">360</display_length>
+	</requires>
+	<recommends>
+		<control>pointing</control>
+		<control>keyboard</control>
+		<control>touch</control>
+	</recommends>
+	<custom>
+		<value key="Purism::form_factor">mobile,workstation</value>
+	</custom>
+	<screenshots>
+		<screenshot type="default"><image>https://raw.githubusercontent.com/dtsudo/Symbiosis-Chess/1ff8af68c8104263aefd5e9e55593d1599f423fa/screenshot1.png</image></screenshot>
+	</screenshots>
+	<releases>
+		<release version="1.03" date="2026-08-06" />
+	</releases>
+</component>

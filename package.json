@@ -1,0 +1,15 @@
+{
+	"name": "symbiosis-chess",
+	"version": "1.0.0",
+	"description": "Stockfish plays every other move for you!",
+	"main": "main.js",
+	"scripts": {
+		"dist": "electron-builder",
+		"start": "electron ."
+	},
+	"author": "dtsudo",
+	"devDependencies": {
+		"electron": "^40.1.0",
+		"electron-builder": "^26.7.0"
+	}
+}
